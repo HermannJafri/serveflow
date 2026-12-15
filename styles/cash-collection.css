@@ -1,0 +1,50 @@
+/* ─── Cash Collection ──────────────────────────────────────────────────────── */
+/* State chips over both tabs, stat tiles, then the table. Theme variables
+   throughout, so it follows light, dark and brutalist. */
+
+.cc-page { display: flex; flex-direction: column; gap: 4px; }
+.cc-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.cc-head h1 { margin: 0; font-size: 22px; font-weight: 700; color: var(--jf-text); }
+.cc-head p { margin: 4px 0 0; color: var(--jf-text-secondary); font-size: 13.5px; }
+.cc-search { width: 320px; max-width: 100%; }
+
+.cc-states { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; }
+.cc-state {
+  display: flex; flex-direction: column; gap: 2px; min-width: 170px; padding: 12px 14px; cursor: pointer; text-align: left;
+  border: 1.5px solid var(--jf-border-subtle); border-radius: var(--jf-radius-lg); background: var(--jf-surface);
+  box-shadow: var(--jf-shadow-card); color: var(--jf-text); transition: border-color 0.15s ease, background 0.15s ease;
+}
+.cc-state:hover { border-color: var(--jf-primary); }
+.cc-state.is-active { border-color: var(--jf-primary); background: var(--jf-primary-soft); }
+.cc-state-name { font-size: 13px; font-weight: 600; color: var(--jf-text-secondary); white-space: nowrap; }
+.cc-state.is-active .cc-state-name { color: var(--jf-primary-text); }
+.cc-state-total { font-size: 20px; font-weight: 700; color: var(--jf-warning); font-variant-numeric: tabular-nums; }
+.cc-state-sub { font-size: 12px; color: var(--jf-text-muted); white-space: nowrap; }
+
+.cc-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+/* Daily summary: cash, online, advance, total sales, days. */
+.cc-tiles.cc-tiles-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cc-tile {
+  padding: 14px 16px; border: 1px solid var(--jf-border-subtle); border-radius: var(--jf-radius-lg);
+  background: var(--jf-surface); box-shadow: var(--jf-shadow-card);
+}
+.cc-tile-value { font-size: 22px; font-weight: 700; line-height: 1.15; color: var(--jf-text); font-variant-numeric: tabular-nums; }
+.cc-tile-label { margin-top: 4px; font-size: 12.5px; color: var(--jf-text-secondary); }
+.cc-tile-warning .cc-tile-value { color: var(--jf-warning); }
+.cc-tile-success .cc-tile-value { color: var(--jf-success); }
+.cc-tile-danger .cc-tile-value { color: var(--jf-danger); }
+
+.cc-hero { display: flex; align-items: center; gap: 10px; }
+.cc-amount { font-size: 15px; font-weight: 700; color: var(--jf-warning); font-variant-numeric: tabular-nums; }
+.cc-cash { font-weight: 700; color: var(--jf-warning); font-variant-numeric: tabular-nums; }
+.cc-online { font-weight: 700; color: var(--jf-success); font-variant-numeric: tabular-nums; }
+.cc-summary-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.cc-modal-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+@media (max-width: 900px) {
+  .cc-tiles, .cc-tiles.cc-tiles-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .cc-search { width: 100%; }
+  .cc-state { min-width: 150px; }
+}

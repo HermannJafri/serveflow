@@ -1,0 +1,237 @@
+/* Diwali mode (lib/festive/diwali.ts): a festive layer on the light theme.
+   Everything here is scoped to [data-festive="diwali"] or to the festive
+   components themselves, so the dashboard is untouched outside the season. */
+
+/* ── The sky: fireworks and the phuljhari, over everything, never clicked ── */
+.diwali-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  /* Above the page and its sticky header, under modals and drawers (1000). */
+  z-index: 950;
+}
+
+/* ── A warm wash behind the page ── */
+[data-festive="diwali"] .dashboard-content {
+  /* dashboard.css sets the canvas colour with !important; the glow rides on top. */
+  background-image:
+    radial-gradient(1200px 260px at 50% -40px, rgba(255, 183, 77, 0.16), transparent 70%),
+    radial-gradient(500px 220px at 100% 0, rgba(244, 114, 182, 0.08), transparent 70%) !important;
+}
+
+/* A festive rainbow line under the header. */
+[data-festive="diwali"] .dashboard-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: linear-gradient(90deg, #ff9f1c, #ffc93c, #ff4d6d, #c026d3, #ffc93c, #ff9f1c);
+  background-size: 200% 100%;
+  animation: diwali-shimmer 8s linear infinite;
+  pointer-events: none;
+}
+
+/* ── The banner ── */
+.diwali-banner {
+  position: relative;
+  margin: 0 0 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #f2c27a;
+  background: linear-gradient(110deg, #fff6df 0%, #ffe6bd 38%, #ffd6a8 64%, #fff0d1 100%);
+  box-shadow: 0 10px 30px -14px rgba(232, 89, 12, 0.45);
+}
+
+.diwali-toran {
+  height: 20px;
+  background-image:
+    radial-gradient(circle at 10px 7px, #ff8a00 6px, transparent 6.6px),
+    radial-gradient(circle at 30px 7px, #ffc93c 6px, transparent 6.6px),
+    radial-gradient(ellipse 5px 8px at 20px 15px, #2f9e44 90%, transparent 100%),
+    linear-gradient(#c2410c, #c2410c);
+  background-size: 40px 20px, 40px 20px, 40px 20px, 100% 2px;
+  background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
+  background-position: 0 0, 0 0, 0 0, 0 1px;
+  animation: diwali-sway 4s ease-in-out infinite alternate;
+}
+
+.diwali-banner-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 8px 16px 18px;
+}
+
+.diwali-banner-text {
+  text-align: center;
+  min-width: 0;
+}
+
+.diwali-banner-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #b4410e, #e8590c, #d6336c, #9c36b5, #e8590c, #b4410e);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: diwali-shimmer 6s linear infinite;
+}
+
+.diwali-sparkle {
+  -webkit-text-fill-color: initial;
+  color: initial;
+  display: inline-block;
+  animation: diwali-twinkle 1.6s ease-in-out infinite;
+}
+
+.diwali-sparkle-late {
+  animation-delay: 0.8s;
+}
+
+.diwali-banner-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8a4b12;
+}
+
+/* A string of lights along the bottom edge. */
+.diwali-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.diwali-lights span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffc93c;
+  box-shadow: 0 0 6px 2px rgba(255, 201, 60, 0.8);
+  animation: diwali-bulb 1.5s ease-in-out infinite alternate;
+}
+
+.diwali-lights span:nth-child(4n + 1) { background: #ff4d6d; box-shadow: 0 0 6px 2px rgba(255, 77, 109, 0.7); }
+.diwali-lights span:nth-child(4n + 2) { background: #38bdf8; box-shadow: 0 0 6px 2px rgba(56, 189, 248, 0.7); }
+.diwali-lights span:nth-child(4n + 3) { background: #22c55e; box-shadow: 0 0 6px 2px rgba(34, 197, 94, 0.7); }
+
+/* ── A diya ── */
+.diwali-diya {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 44px;
+}
+
+.diwali-diya-glow {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 190, 70, 0.75), rgba(255, 140, 0, 0) 68%);
+  animation: diwali-glow 2.2s ease-in-out infinite alternate;
+}
+
+.diwali-diya-flame {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 12px;
+  height: 20px;
+  margin-left: -6px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 72%, #fffbe6 0%, #ffe066 32%, #ff9f1c 66%, rgba(255, 120, 0, 0) 100%);
+  transform-origin: 50% 90%;
+  animation: diwali-flicker 0.9s ease-in-out infinite alternate;
+}
+
+.diwali-diya-bowl {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 2px;
+  height: 16px;
+  border-radius: 4px 4px 24px 24px;
+  background: linear-gradient(#e8590c, #9a3412 70%, #7c2d12);
+  box-shadow: inset 0 3px 0 rgba(255, 210, 140, 0.6);
+}
+
+.diwali-diya-bowl::before {
+  /* The painted dots on the clay. */
+  content: "";
+  position: absolute;
+  inset: 6px 8px auto;
+  height: 3px;
+  background-image: radial-gradient(circle, #ffd43b 1.2px, transparent 1.6px);
+  background-size: 7px 3px;
+}
+
+/* ── Motion ── */
+@keyframes diwali-shimmer {
+  to { background-position: 250% 0; }
+}
+
+@keyframes diwali-twinkle {
+  0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; }
+  50% { transform: scale(1.15) rotate(12deg); opacity: 1; }
+}
+
+@keyframes diwali-flicker {
+  0% { transform: scale(1, 1) rotate(-2deg); }
+  40% { transform: scale(0.92, 1.08) rotate(2deg); }
+  100% { transform: scale(1.06, 0.94) rotate(-1deg); }
+}
+
+@keyframes diwali-glow {
+  from { opacity: 0.65; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes diwali-bulb {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@keyframes diwali-sway {
+  from { background-position: 0 0, 0 0, 0 0, 0 1px; }
+  to { background-position: 6px 1px, 6px 1px, 6px 1px, 0 1px; }
+}
+
+.diwali-banner-compact { margin-bottom: 14px; }
+.diwali-banner-compact .diwali-toran { height: 14px; background-size: 40px 14px, 40px 14px, 40px 14px, 100% 2px; }
+.diwali-banner-compact .diwali-banner-body { padding: 2px 16px 12px; gap: 12px; }
+.diwali-banner-compact .diwali-banner-title { font-size: 17px; }
+.diwali-banner-compact .diwali-diya { transform: scale(0.7) !important; margin: -6px -4px; }
+.diwali-banner-compact .diwali-lights { bottom: 3px; }
+.diwali-banner-compact .diwali-lights span { width: 5px; height: 5px; }
+
+@media (max-width: 640px) {
+  .diwali-banner-body { gap: 8px; padding: 6px 10px 16px; }
+  .diwali-banner-title { font-size: 17px; gap: 4px; }
+  .diwali-banner-sub { font-size: 11.5px; }
+  .diwali-diya { transform: scale(0.8) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diwali-banner *,
+  .diwali-toran {
+    animation: none !important;
+  }
+}

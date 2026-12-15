@@ -1,0 +1,45 @@
+{
+  "name": "serveflow-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node --require ./services/demo/deny-egress.cjs node_modules/next/dist/bin/next dev",
+    "build": "sh tests/demo/build.sh",
+    "start": "node --require ./services/demo/deny-egress.cjs node_modules/next/dist/bin/next start",
+    "lint": "eslint --max-warnings=0",
+    "typecheck": "tsc --noEmit --incremental false",
+    "test": "npm run test:app-analytics && npm run test:live-map && npm run test:demo",
+    "test:demo:preview": "node tests/demo/routes.mjs && node tests/demo/role-matrix.mjs && node tests/demo/boundaries.mjs && node tests/demo/desk-screens.mjs",
+    "test:live-map": "node --test features/heroes/live-map-state.test.mjs",
+    "test:app-analytics": "node --test features/app-analytics/lib/*.test.mjs lib/utils/csv.test.mjs",
+    "test:demo": "node tests/demo/isolation.mjs",
+    "build:demo": "sh tests/demo/build.sh",
+    "test:demo:startup": "node tests/demo/startup.mjs"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.2.2",
+    "@react-google-maps/api": "^2.20.8",
+    "@tanstack/react-query": "^5.100.9",
+    "antd": "^6.3.7",
+    "axios": "^1.16.0",
+    "dayjs": "^1.11.20",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "^10.1.0",
+    "recharts": "^3.10.1",
+    "zustand": "^5.0.13"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "0.28.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.1",
+    "playwright-core": "1.66.0",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

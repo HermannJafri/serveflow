@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+
+export async function screens(page,origin,output) {
+  const button=name=>page.getByRole("button",{name,exact:true});
+  const shot=async name=>{
+    await page.mouse.move(0,0);
+    await page.locator(".ant-message-notice").first().waitFor({state:"hidden"});
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(()=>window.scrollTo(0,0));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),name+" overflow");
+    if(output) await page.screenshot({path:output+"/"+name+".png",animations:"disabled"});
+  };
+  await page.setViewportSize({width:1440,height:960});
+  for (const width of [1440,390]) {
+    await page.setViewportSize({width,height:width===390?844:960});
+    for (const section of ["bookings","customers","heroes"]) {
+      await page.goto(origin+"/"+section);
+      await page.locator("tbody button").first().waitFor();
+      await shot(section+(width===390?"-mobile":""));
+      await button("Next page").click();
+      await page.getByText(/^Page 2 of/).waitFor();
+      await button("Previous page").click();
+      const search=page.getByRole("searchbox");
+      await search.fill("no-such-customer-987");
+      await page.getByText(/No matching records/).waitFor();
+      await button("Clear filters").click();
+      await page.locator("tbody button").first().waitFor();
+    }
+  }
+  await page.setViewportSize({width:1440,height:960});
+  await page.goto(origin+"/customers");
+  await page.getByRole("button",{name:/New customer/}).click();
+  await page.locator('[name="name"]').fill("Demo Nila");
+  await page.locator('[name="phone"]').fill("0009876001");
+  await page.locator('[name="hub"]').selectOption("1");
+  await page.locator('[name="address"]').fill("6 Sample Road");
+  await button("Create customer").click();
+  const dialog=page.getByRole("dialog");
+  await dialog.getByRole("link",{name:"Book service"}).click();
+  await page.locator('[name="service"]').selectOption("4");
+  await page.locator('[name="address"]').waitFor();
+  await button("Create booking").click();
+  await button("Assign Hero").click();
+  const hero=page.locator('[name="hero"]');
+  await hero.locator("option").nth(1).waitFor({state:"attached"});
+  await hero.selectOption({index:1});
+  await button("Save changes").click();
+  await button("Reassign Hero").click();
+  await hero.locator("option").nth(1).waitFor({state:"attached"});
+  await hero.selectOption({index:1});
+  await button("Save changes").click();
+  await button("Edit assistants").click();
+  await page.locator('[name="team"]').first().check();
+  await page.locator('[name="reason"]').fill("Whole home cleaning");
+  await button("Save changes").click();
+  await dialog.getByText(/Assistant ·/).waitFor();
+  await button("Edit booking").click();
+  await page.locator('[name="notes"]').fill("Demo note");
+  await button("Save changes").click();
+  await dialog.getByText("Demo note",{exact:true}).waitFor();
+  await button("Record work").click();
+  await page.locator('[name="status"]').selectOption("COMPLETED");
+  await page.locator('[name="reason"]').fill("Work confirmed");
+  await button("Save changes").click();
+  await button("Record payment").click();
+  await button("Save changes").click();
+  await dialog.getByText("PAID",{exact:true}).waitFor();
+  const downloaded=page.waitForEvent("download");
+  await button("Download PDF").click();
+  assert.match((await downloaded).suggestedFilename(),/\.pdf$/);
+  await shot("booking-detail");
+  await page.goto(origin+"/customers?id=201");
+  await dialog.getByRole("link",{name:"SF-10501"}).waitFor();
+  await page.reload();
+  await dialog.getByRole("link",{name:"SF-10501"}).click();
+  await dialog.getByRole("link",{name:"Demo Nila"}).waitFor();
+  await dialog.locator('a[href^="/heroes"]').first().click();
+  await dialog.getByRole("link",{name:"SF-10501"}).waitFor();
+  await shot("hero-work");
+  await button("Assign booking").click();
+  await dialog.getByText(/Choose a booking that matches/).waitFor();
+  await page.goto(origin+"/heroes");
+  await button("New Hero").click();
+  await dialog.locator('[name="name"]').fill("Demo Hero");
+  await dialog.locator('[name="phone"]').fill("0009876002");
+  await dialog.locator('[name="hub"]').selectOption("1");
+  await dialog.locator('[name="skill"]').first().check();
+  await button("Create Hero").click();
+  await button("Go on duty").click();
+  await button("Go off duty").waitFor();
+  await page.reload();
+  await page.getByRole("searchbox").fill("Demo Hero");
+  await button("Demo Hero").click();
+  await button("Go off duty").waitFor();
+  console.log("PASS. Customer to booking, assignment, reassignment, assistants, completion, payment, invoice download, reload and both histories.");
+}

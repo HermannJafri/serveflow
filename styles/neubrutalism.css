@@ -1,0 +1,681 @@
+/* ==========================================================================
+   Neubrutalism — light mode only
+   --------------------------------------------------------------------------
+   Every rule in this file is scoped to [data-theme="light"]. Dark and Jiffit
+   modes never see it, which is the whole point: this is a look for one theme,
+   not a fourth theme, and the other two stay exactly as they were.
+
+   The scope sits on <html>, so AntD's portalled surfaces — dropdowns, picker
+   panels, modals, drawers, tooltips, notifications — are inside it too. That
+   matters: a filter row restyled here whose dropdown was not would look
+   half-finished the moment it was opened.
+
+   What neubrutalism means here, concretely:
+     · a hard, near-black outline on everything that is a surface or a control
+     · a solid offset shadow with no blur, so an element reads as a block of
+       paper sitting on the page rather than something softly floating
+     · flat colour, no gradients, no translucency, no backdrop blur
+     · the shadow collapsing on press, so a button physically goes down
+
+   Colours come from the brand tokens. --neo-ink is INK.canvas from
+   constants/brand.ts (the dark mode canvas) rather than pure #000, so the
+   outline carries the same violet cast as the rest of the palette.
+
+   Load order matters: this is imported last in app/globals.css so it lands
+   after dashboard.css and overview.css without needing !important on the
+   rules that only re-state a border or a shadow.
+   ========================================================================== */
+
+[data-theme="light"] {
+  --neo-ink: #0b0a0f;
+  --neo-ink-soft: #2b2833;
+
+  --neo-border: 2px;
+  --neo-border-strong: 3px;
+
+  /* No blur. A blurred offset is a drop shadow; this is a block of colour. */
+  --neo-shadow-sm: 2px 2px 0 var(--neo-ink);
+  --neo-shadow: 4px 4px 0 var(--neo-ink);
+  --neo-shadow-lg: 6px 6px 0 var(--neo-ink);
+
+  --neo-radius: 8px;
+  --neo-radius-control: 6px;
+
+  /* The accent block. Sunny Day is the brand's contrast colour and the one
+     the sidebar's active bar has always used. */
+  --neo-accent: var(--jf-amber-400);
+  --neo-accent-strong: var(--jf-amber-500);
+
+  /* The existing tokens, hardened. Borders get darker so a 2px outline does
+     not read as a smudge, and the soft card shadow becomes the hard one. */
+  --jf-border: var(--neo-ink);
+  --jf-shadow-card: var(--neo-shadow);
+  --jf-shadow-raised: var(--neo-shadow-lg);
+  --jf-scroll-thumb: var(--neo-ink);
+  --jf-scroll-thumb-hover: var(--neo-ink-soft);
+  --jf-scroll-track: #e6e2ee;
+  --jf-pin-shadow: var(--neo-ink);
+
+  --dashboard-brand-border: var(--neo-ink);
+  --dashboard-table-header-border: var(--neo-ink);
+}
+
+/* Sidebar and header styling now lives in dashboard.css. */
+
+/* ── Surfaces: cards, panels, KPI tiles ─────────────────────────────────── */
+
+[data-theme="light"] .ant-card {
+  border: var(--neo-border-strong) solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  box-shadow: var(--neo-shadow);
+}
+
+[data-theme="light"] .ant-card .ant-card-head {
+  border-bottom: var(--neo-border) solid var(--neo-ink);
+  font-weight: 700;
+}
+
+/* A card inside a card would otherwise stack two heavy outlines and two
+   shadows a few pixels apart, which reads as a rendering fault. The inner one
+   keeps the outline and drops the lift. */
+[data-theme="light"] .ant-card .ant-card {
+  box-shadow: none;
+  border-width: var(--neo-border);
+}
+
+[data-theme="light"] .jf-panel,
+[data-theme="light"] .jf-kpi,
+[data-theme="light"] .jf-quick,
+[data-theme="light"] .stat-card,
+[data-theme="light"] .dashboard-compact-stat-card,
+[data-theme="light"] .hero-skills-panel,
+[data-theme="light"] .login-form-panel,
+[data-theme="light"] .not-found-panel {
+  border: var(--neo-border-strong) solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  box-shadow: var(--neo-shadow);
+  /* Cards used to sit on a blurred translucent wash. Flat colour is the point
+     of the look, and a backdrop filter under a hard outline makes the outline
+     look like it is floating off its own fill. */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-theme="light"] .jf-panel-head {
+  padding-bottom: 12px;
+  border-bottom: var(--neo-border) solid var(--neo-ink);
+  margin-bottom: 4px;
+}
+
+[data-theme="light"] .jf-panel-title,
+[data-theme="light"] .jf-kpi-title,
+[data-theme="light"] .jf-section-label {
+  font-weight: 700;
+}
+
+/* The lift on hover becomes the block sliding out from under its own shadow,
+   which is the gesture the whole look is built on. */
+[data-theme="light"] .jf-kpi:hover,
+[data-theme="light"] .jf-quick:hover,
+[data-theme="light"] .stat-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--neo-shadow-lg);
+  border-color: var(--neo-ink);
+}
+
+[data-theme="light"] .dashboard-page h1,
+[data-theme="light"] .dashboard-page h2,
+[data-theme="light"] .dashboard-page h3,
+[data-theme="light"] .dashboard-page .ant-typography h1,
+[data-theme="light"] .dashboard-page .ant-typography h2,
+[data-theme="light"] .dashboard-page .ant-typography h3 {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────────────
+   Deliberately not a thick outline on every cell. At 2px per cell a table of
+   nine columns is a grid of black bars and the data disappears into it. The
+   outline goes round the table, under the header, and the row rules stay thin
+   — the block is the table, not each cell in it.                             */
+
+[data-theme="light"] .ant-table-wrapper .ant-table {
+  border: var(--neo-border-strong) solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  box-shadow: var(--neo-shadow);
+  overflow: hidden;
+}
+
+/* A table already inside a bordered card does not need a second outline and a
+   second shadow three pixels inside the first. */
+[data-theme="light"] .ant-card .ant-table-wrapper .ant-table,
+[data-theme="light"] .jf-panel .ant-table-wrapper .ant-table,
+[data-theme="light"] .ant-modal .ant-table-wrapper .ant-table,
+[data-theme="light"] .ant-drawer .ant-table-wrapper .ant-table {
+  box-shadow: none;
+  border-width: var(--neo-border);
+}
+
+[data-theme="light"] .ant-table-thead > tr > th {
+  border-bottom: var(--neo-border-strong) solid var(--neo-ink) !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--neo-ink) !important;
+}
+
+[data-theme="light"] .ant-table-tbody > tr > td {
+  border-bottom: 1px solid #d9d4e2;
+}
+
+/* AntD paints the sort arrows in the header from colorText; against an
+   uppercase near-black header they need to be visibly on or off. */
+[data-theme="light"] .ant-table-column-sorter-up.active,
+[data-theme="light"] .ant-table-column-sorter-down.active {
+  color: var(--jf-primary);
+}
+
+[data-theme="light"] .ant-table-summary > tr > td {
+  border-top: var(--neo-border) solid var(--neo-ink);
+  font-weight: 700;
+}
+
+[data-theme="light"] .ant-table-placeholder > td {
+  border-bottom: 0;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────────
+   The press is the whole idiom: the block moves into where its shadow was and
+   the shadow disappears, so the click is felt rather than implied.           */
+
+[data-theme="light"] .ant-btn {
+  border: var(--neo-border) solid var(--neo-ink);
+  border-radius: var(--neo-radius-control);
+  box-shadow: var(--neo-shadow-sm);
+  font-weight: 700;
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.06s ease,
+    background 0.15s ease;
+}
+
+[data-theme="light"] .ant-btn:not(:disabled):hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--neo-shadow);
+  border-color: var(--neo-ink);
+}
+
+[data-theme="light"] .ant-btn:not(:disabled):active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+[data-theme="light"] .ant-btn:disabled {
+  box-shadow: none;
+  border-color: var(--jf-text-muted);
+}
+
+/* Text and link buttons are not blocks — they are words. An icon-only text
+   button in a table row with an outline and a shadow turns every row into a
+   row of boxes. */
+[data-theme="light"] .ant-btn-variant-text,
+[data-theme="light"] .ant-btn-variant-link,
+[data-theme="light"] .ant-btn-text,
+[data-theme="light"] .ant-btn-link {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+[data-theme="light"] .ant-btn-variant-text:not(:disabled):hover,
+[data-theme="light"] .ant-btn-variant-link:not(:disabled):hover,
+[data-theme="light"] .ant-btn-text:not(:disabled):hover,
+[data-theme="light"] .ant-btn-link:not(:disabled):hover {
+  transform: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/* A group reads as one block, so the seams between its buttons stay thin. */
+[data-theme="light"] .ant-btn-group .ant-btn,
+[data-theme="light"] .ant-space-compact .ant-btn {
+  box-shadow: none;
+}
+
+[data-theme="light"] .ant-btn-group .ant-btn:not(:disabled):hover,
+[data-theme="light"] .ant-space-compact .ant-btn:not(:disabled):hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── Inputs, selects, pickers ───────────────────────────────────────────── */
+
+/* AntD 6 flattened several of these. A Select is no longer a wrapper around
+   `.ant-select-selector`, it IS the bordered box; the same is true of
+   `.ant-checkbox` and `.ant-radio`, which no longer have an `-inner`. Selectors
+   written for v5 match nothing at all, silently — so these are the names as the
+   rendered DOM actually carries them. */
+[data-theme="light"] .ant-input,
+[data-theme="light"] .ant-input-outlined,
+[data-theme="light"] .ant-input-number,
+[data-theme="light"] .ant-input-number-outlined,
+[data-theme="light"] .ant-select-outlined,
+[data-theme="light"] .ant-select,
+[data-theme="light"] .ant-picker,
+[data-theme="light"] .ant-picker-outlined,
+[data-theme="light"] .ant-mentions,
+[data-theme="light"] .ant-input-group-addon {
+  border: var(--neo-border) solid var(--neo-ink) !important;
+  border-radius: var(--neo-radius-control) !important;
+  box-shadow: none;
+}
+
+/* A Select inside another control draws its own box a pixel inside the outer
+   one — the page-size picker in a pagination bar, a filter addon. One edge. */
+[data-theme="light"] .ant-input-group-addon .ant-select,
+[data-theme="light"] .ant-table-filter-dropdown .ant-select {
+  border-width: 0 !important;
+}
+
+[data-theme="light"] .ant-input:focus,
+[data-theme="light"] .ant-input-focused,
+[data-theme="light"] .ant-input-number-focused,
+[data-theme="light"] .ant-select-focused,
+[data-theme="light"] .ant-picker-focused {
+  /* The focus ring is the same hard block, in the brand primary, so tabbing
+     through a filter row is as legible as the rest of the look. */
+  box-shadow: 3px 3px 0 var(--jf-primary) !important;
+}
+
+[data-theme="light"] .ant-input-status-error,
+[data-theme="light"] .ant-select-status-error,
+[data-theme="light"] .ant-picker-status-error,
+[data-theme="light"] .ant-input-number-status-error {
+  border-color: var(--jf-danger) !important;
+  box-shadow: 3px 3px 0 var(--jf-danger) !important;
+}
+
+/* Inside an addon group the segments share one outline rather than each
+   drawing its own down the seam. */
+[data-theme="light"] .ant-input-group > .ant-input:not(:last-child),
+[data-theme="light"] .ant-input-group-addon:not(:last-child) {
+  border-inline-end-width: 1px !important;
+}
+
+[data-theme="light"] .ant-form-item-label > label {
+  font-weight: 700;
+}
+
+/* ── Popups: dropdowns, select panels, date panels, menus ───────────────────
+   Portalled to <body>, so they are matched here by their own class rather
+   than through a page container. Without this the trigger is a hard block and
+   the panel that opens from it is a soft floating card.                      */
+
+[data-theme="light"] .ant-select-dropdown,
+[data-theme="light"] .ant-picker-dropdown .ant-picker-panel-container,
+[data-theme="light"] .ant-dropdown-menu,
+[data-theme="light"] .ant-cascader-menus,
+[data-theme="light"] .ant-tree-select-dropdown,
+[data-theme="light"] .ant-color-picker-inner,
+[data-theme="light"] .ant-popover-container,
+[data-theme="light"] .ant-mentions-dropdown {
+  border: var(--neo-border-strong) solid var(--neo-ink) !important;
+  border-radius: var(--neo-radius) !important;
+  box-shadow: var(--neo-shadow) !important;
+}
+
+[data-theme="light"] .ant-select-item,
+[data-theme="light"] .ant-dropdown-menu-item,
+[data-theme="light"] .ant-cascader-menu-item {
+  border-radius: var(--neo-radius-control);
+  font-weight: 500;
+}
+
+[data-theme="light"] .ant-select-item-option-selected,
+[data-theme="light"] .ant-dropdown-menu-item-selected {
+  font-weight: 700;
+  border: 1px solid var(--neo-ink);
+}
+
+/* The arrow AntD draws under a popover or tooltip is a rotated square with no
+   border of its own, so against a hard outline it reads as a notch cut out of
+   the edge. Hidden; the block is the shape. */
+[data-theme="light"] .ant-popover-arrow,
+[data-theme="light"] .ant-dropdown-arrow,
+[data-theme="light"] .ant-picker-dropdown .ant-picker-range-arrow {
+  display: none;
+}
+
+/* ── Date selectors ─────────────────────────────────────────────────────── */
+
+[data-theme="light"] .ant-picker-header {
+  border-bottom: var(--neo-border) solid var(--neo-ink);
+  font-weight: 700;
+}
+
+[data-theme="light"] .ant-picker-content th {
+  font-weight: 700;
+  color: var(--jf-text-secondary);
+}
+
+[data-theme="light"] .ant-picker-cell .ant-picker-cell-inner {
+  border-radius: var(--neo-radius-control);
+}
+
+[data-theme="light"] .ant-picker-cell-today .ant-picker-cell-inner::before {
+  border: var(--neo-border) solid var(--neo-ink) !important;
+  border-radius: var(--neo-radius-control);
+}
+
+[data-theme="light"] .ant-picker-cell-selected .ant-picker-cell-inner,
+[data-theme="light"] .ant-picker-cell-range-start .ant-picker-cell-inner,
+[data-theme="light"] .ant-picker-cell-range-end .ant-picker-cell-inner {
+  border: var(--neo-border) solid var(--neo-ink);
+  font-weight: 700;
+}
+
+[data-theme="light"] .ant-picker-footer {
+  border-top: var(--neo-border) solid var(--neo-ink);
+}
+
+[data-theme="light"] .ant-picker-ranges .ant-picker-preset > .ant-tag {
+  border: var(--neo-border) solid var(--neo-ink);
+  font-weight: 700;
+}
+
+/* ── Chips: tags, badges, segmented, slot chips ─────────────────────────── */
+
+[data-theme="light"] .ant-tag {
+  border: var(--neo-border) solid var(--neo-ink);
+  border-radius: var(--neo-radius-control);
+  font-weight: 700;
+  box-shadow: var(--neo-shadow-sm);
+  padding-inline: 8px;
+}
+
+/* A tag inside a dense table cell carries the outline but not the lift —
+   twenty status chips each casting a shadow makes the column look ribbed. */
+[data-theme="light"] .ant-table-tbody .ant-tag,
+[data-theme="light"] .ant-select-selection-item .ant-tag {
+  box-shadow: none;
+}
+
+[data-theme="light"] .ant-tag-checkable {
+  box-shadow: var(--neo-shadow-sm);
+}
+
+[data-theme="light"] .ant-tag-checkable-checked {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+[data-theme="light"] .ant-badge-count,
+[data-theme="light"] .ant-badge-dot {
+  border: var(--neo-border) solid var(--neo-ink);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+[data-theme="light"] .ant-segmented {
+  border: var(--neo-border) solid var(--neo-ink);
+  border-radius: var(--neo-radius-control);
+  padding: 3px;
+  box-shadow: var(--neo-shadow-sm);
+}
+
+[data-theme="light"] .ant-segmented-item-selected,
+[data-theme="light"] .ant-segmented-thumb {
+  border: var(--neo-border) solid var(--neo-ink);
+  border-radius: 4px;
+  box-shadow: none;
+  font-weight: 700;
+}
+
+[data-theme="light"] .jf-slot-chip,
+[data-theme="light"] .jf-time-chip,
+[data-theme="light"] .verification-tag,
+[data-theme="light"] .cap-shift-time-tag,
+[data-theme="light"] .cap-shift-global-tag {
+  border: var(--neo-border) solid var(--neo-ink);
+  border-radius: var(--neo-radius-control);
+  font-weight: 700;
+}
+
+/* ── Filter rows and toolbars ──────────────────────────────────────────── */
+
+[data-theme="light"] .toolbar-row,
+[data-theme="light"] .cap-toolbar,
+[data-theme="light"] .multi-select-toolbar,
+[data-theme="light"] .hero-skills-toolbar,
+[data-theme="light"] .heroes-page-header {
+  padding: 12px;
+  border: var(--neo-border) solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  background: var(--jf-surface);
+  box-shadow: var(--neo-shadow-sm);
+}
+
+[data-theme="light"] .multi-select-btn,
+[data-theme="light"] .cap-week-btn,
+[data-theme="light"] .typewriter-search-input {
+  border: var(--neo-border) solid var(--neo-ink) !important;
+  border-radius: var(--neo-radius-control) !important;
+  font-weight: 600;
+}
+
+/* ── Modals, drawers, overlays ─────────────────────────────────────────── */
+
+/* `.ant-modal-container` in AntD 6; the v5 name was `.ant-modal-content`. */
+[data-theme="light"] .ant-modal-container {
+  border: var(--neo-border-strong) solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  box-shadow: var(--neo-shadow-lg) !important;
+}
+
+[data-theme="light"] .ant-modal-header {
+  border-bottom: var(--neo-border) solid var(--neo-ink);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+[data-theme="light"] .ant-modal-title {
+  font-weight: 800;
+}
+
+[data-theme="light"] .ant-modal-footer {
+  border-top: var(--neo-border) solid var(--neo-ink);
+  padding-top: 14px;
+  margin-top: 18px;
+}
+
+[data-theme="light"] .ant-drawer-content,
+[data-theme="light"] .ant-drawer-section {
+  border-inline-start: var(--neo-border-strong) solid var(--neo-ink);
+}
+
+[data-theme="light"] .ant-drawer-header {
+  border-bottom: var(--neo-border-strong) solid var(--neo-ink);
+}
+
+[data-theme="light"] .ant-drawer-title {
+  font-weight: 800;
+}
+
+/* A tooltip is dark on a light page, so an ink outline on it is invisible —
+   what carries the look is the offset block underneath. */
+[data-theme="light"] .ant-tooltip-container {
+  border-radius: var(--neo-radius-control) !important;
+  box-shadow: var(--neo-shadow-sm) !important;
+  font-weight: 600;
+}
+
+[data-theme="light"] .ant-tooltip-arrow {
+  display: none;
+}
+
+[data-theme="light"] .ant-notification-container,
+[data-theme="light"] .ant-message-container,
+[data-theme="light"] .ant-notification-notice,
+[data-theme="light"] .ant-message-notice-content {
+  border: var(--neo-border-strong) solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  box-shadow: var(--neo-shadow) !important;
+}
+
+/* ── Alerts, tabs, collapse, descriptions ──────────────────────────────── */
+
+[data-theme="light"] .ant-alert {
+  border: var(--neo-border) solid var(--neo-ink);
+  border-radius: var(--neo-radius-control);
+  box-shadow: var(--neo-shadow-sm);
+}
+
+[data-theme="light"] .ant-alert-title,
+[data-theme="light"] .ant-alert-message {
+  font-weight: 700;
+}
+
+[data-theme="light"] .dashboard-page .ant-tabs-tab {
+  border-radius: var(--neo-radius-control) var(--neo-radius-control) 0 0;
+  font-weight: 700;
+}
+
+[data-theme="light"] .dashboard-page .ant-tabs-tab-active {
+  border: var(--neo-border) solid var(--neo-ink);
+  border-bottom-color: transparent;
+}
+
+[data-theme="light"] .dashboard-page .ant-tabs-top > .ant-tabs-nav::before {
+  border-bottom: var(--neo-border) solid var(--neo-ink);
+}
+
+[data-theme="light"] .dashboard-page .ant-tabs-ink-bar {
+  height: 3px !important;
+}
+
+[data-theme="light"] .ant-collapse {
+  border: var(--neo-border) solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+}
+
+[data-theme="light"] .ant-collapse > .ant-collapse-item {
+  border-bottom: var(--neo-border) solid var(--neo-ink);
+}
+
+[data-theme="light"] .ant-collapse-header {
+  font-weight: 700;
+}
+
+[data-theme="light"] .ant-descriptions-bordered .ant-descriptions-view {
+  border: var(--neo-border) solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+}
+
+[data-theme="light"] .ant-descriptions-bordered .ant-descriptions-item-label {
+  font-weight: 700;
+}
+
+[data-theme="light"] .ant-empty {
+  font-weight: 600;
+}
+
+/* ── Controls: checkbox, radio, switch, slider, pagination, upload ──────── */
+
+/* The box itself in AntD 6 — there is no `-inner` element any more, so the v5
+   selectors matched nothing and the tick boxes kept their hairline grey. */
+[data-theme="light"] .ant-checkbox,
+[data-theme="light"] .ant-radio,
+[data-theme="light"] .ant-checkbox-checked,
+[data-theme="light"] .ant-radio-checked {
+  border: var(--neo-border) solid var(--neo-ink) !important;
+}
+
+[data-theme="light"] .ant-switch {
+  border: var(--neo-border) solid var(--neo-ink);
+}
+
+[data-theme="light"] .ant-slider-handle::after {
+  box-shadow: 0 0 0 2px var(--neo-ink) !important;
+}
+
+[data-theme="light"] .ant-pagination .ant-pagination-item,
+[data-theme="light"] .ant-pagination .ant-pagination-prev .ant-pagination-item-link,
+[data-theme="light"] .ant-pagination .ant-pagination-next .ant-pagination-item-link,
+[data-theme="light"] .ant-pagination .ant-pagination-options .ant-select-selector {
+  border: var(--neo-border) solid var(--neo-ink) !important;
+  border-radius: var(--neo-radius-control) !important;
+  font-weight: 700;
+}
+
+[data-theme="light"] .ant-pagination .ant-pagination-item-active {
+  box-shadow: var(--neo-shadow-sm);
+}
+
+[data-theme="light"] .ant-upload-wrapper .ant-upload-drag,
+[data-theme="light"] .ant-upload-list-item {
+  border: var(--neo-border) solid var(--neo-ink) !important;
+  border-radius: var(--neo-radius-control) !important;
+}
+
+[data-theme="light"] .ant-avatar {
+  border: var(--neo-border) solid var(--neo-ink);
+}
+
+[data-theme="light"] .ant-progress-inner {
+  border: 1px solid var(--neo-ink);
+}
+
+[data-theme="light"] .ant-steps-item-icon {
+  border: var(--neo-border) solid var(--neo-ink) !important;
+}
+
+/* ── Capacity grid ──────────────────────────────────────────────────────── */
+
+[data-theme="light"] .cap-grid-wrapper {
+  border: var(--neo-border-strong) solid var(--neo-ink);
+  border-radius: var(--neo-radius);
+  box-shadow: var(--neo-shadow);
+  overflow: hidden;
+}
+
+[data-theme="light"] .cap-th {
+  border-bottom: var(--neo-border) solid var(--neo-ink);
+  font-weight: 800;
+}
+
+[data-theme="light"] .cap-cell,
+[data-theme="light"] .cap-cell-input {
+  border-radius: var(--neo-radius-control);
+}
+
+[data-theme="light"] .cap-shift-option {
+  border: var(--neo-border) solid var(--neo-ink);
+  border-radius: var(--neo-radius-control);
+}
+
+/* ── Scrollbars ────────────────────────────────────────────────────────── */
+
+[data-theme="light"] .dashboard-page .ant-table-content::-webkit-scrollbar-thumb,
+[data-theme="light"] .dashboard-page .ant-table-body::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+}
+
+[data-theme="light"] .dashboard-page .ant-table-content::-webkit-scrollbar-track,
+[data-theme="light"] .dashboard-page .ant-table-body::-webkit-scrollbar-track {
+  border-radius: 4px;
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────────────────
+   The press and the hover slide are motion, and this look leans on them
+   harder than the old one did. Somebody who has asked for less of it gets the
+   colour and the outlines without anything moving under the cursor.          */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="light"] .ant-btn:not(:disabled):hover,
+  [data-theme="light"] .ant-btn:not(:disabled):active,
+  [data-theme="light"] .ant-tag-checkable-checked,
+  [data-theme="light"] .jf-kpi:hover,
+  [data-theme="light"] .jf-quick:hover,
+  [data-theme="light"] .stat-card:hover {
+    transform: none;
+  }
+}

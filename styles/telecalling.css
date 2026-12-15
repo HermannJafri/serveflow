@@ -1,0 +1,198 @@
+/* ─── Telecalling ──────────────────────────────────────────────────────────── */
+/* A caller's list beside the call being made, and the campaigns behind them.
+   Theme variables throughout, so it follows light, dark and brutalist. */
+
+.tc-page { display: flex; flex-direction: column; gap: 4px; }
+.tc-head h1 { margin: 0; font-size: 22px; font-weight: 700; color: var(--jf-text); }
+.tc-head p { margin: 4px 0 8px; max-width: 760px; color: var(--jf-text-secondary); font-size: 13.5px; }
+
+.tc-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 16px;
+}
+.tc-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Stat tiles */
+.tc-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tc-stat {
+  padding: 14px 16px; border: 1px solid var(--jf-border-subtle); border-radius: var(--jf-radius-lg);
+  background: var(--jf-surface); box-shadow: var(--jf-shadow-card);
+}
+.tc-stat-value { font-size: 24px; font-weight: 700; line-height: 1.1; color: var(--jf-text); font-variant-numeric: tabular-nums; }
+.tc-stat-label { margin-top: 4px; font-size: 12.5px; color: var(--jf-text-secondary); }
+.tc-stat-success .tc-stat-value { color: var(--jf-success); }
+.tc-stat-warning .tc-stat-value { color: var(--jf-warning); }
+
+/* The piles: To call / Follow-ups / Interviews / Done */
+.tc-piles { display: flex; flex-wrap: wrap; gap: 6px; }
+.tc-pile {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; cursor: pointer;
+  border: 1px solid var(--jf-border); border-radius: 999px; background: var(--jf-surface);
+  color: var(--jf-text-secondary); font-size: 13.5px; font-weight: 500; transition: all 0.15s ease;
+}
+.tc-pile:hover { border-color: var(--jf-primary); color: var(--jf-text); }
+.tc-pile.is-active { border-color: var(--jf-primary); background: var(--jf-primary-soft); color: var(--jf-primary-text); }
+.tc-pile-count {
+  min-width: 22px; padding: 0 6px; border-radius: 999px; background: var(--jf-surface-muted);
+  font-size: 12px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums;
+}
+.tc-pile.is-active .tc-pile-count { background: var(--jf-primary-soft-strong); }
+
+/* List beside the call */
+.tc-work { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.tc-list, .tc-panel {
+  border: 1px solid var(--jf-border-subtle); border-radius: var(--jf-radius-lg);
+  background: var(--jf-surface); box-shadow: var(--jf-shadow-card);
+}
+.tc-list { max-height: calc(100vh - 290px); min-height: 320px; overflow-y: auto; padding: 6px; }
+.tc-panel { padding: 20px 22px; position: sticky; top: 12px; }
+.tc-list-pager { display: flex; justify-content: center; padding: 10px 0 4px; }
+
+.tc-lead {
+  display: block; width: 100%; padding: 10px 12px; margin-bottom: 2px; cursor: pointer; text-align: left;
+  border: 1px solid transparent; border-radius: var(--jf-radius-md); background: transparent; color: var(--jf-text);
+  transition: background 0.12s ease;
+}
+.tc-lead:hover { background: var(--jf-surface-muted); }
+.tc-lead.is-active { border-color: var(--jf-primary); background: var(--jf-primary-soft); }
+.tc-lead-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tc-lead-name { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-lead-sub { display: flex; gap: 10px; margin-top: 2px; font-size: 12.5px; color: var(--jf-text-secondary); font-variant-numeric: tabular-nums; }
+.tc-lead-hint { margin-top: 2px; font-size: 12px; color: var(--jf-text-muted); }
+.tc-lead-hint.is-due { color: var(--jf-danger); font-weight: 500; }
+
+/* The call */
+.tc-call-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.tc-call-name { font-size: 20px; font-weight: 700; color: var(--jf-text); overflow-wrap: anywhere; }
+.tc-call-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 13px; color: var(--jf-text-secondary); }
+.tc-call-sub span + span::before { content: "·"; margin-right: 8px; color: var(--jf-text-muted); }
+
+.tc-dial {
+  margin: 16px 0 6px; padding: 16px; border-radius: var(--jf-radius-lg);
+  background: var(--jf-surface-muted); border: 1px solid var(--jf-border-subtle);
+}
+.tc-dial-number { display: flex; align-items: center; gap: 6px; font-size: 22px; font-weight: 700; letter-spacing: 0.5px; color: var(--jf-text); font-variant-numeric: tabular-nums; }
+.tc-dial-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tc-dial-meta { margin-top: 10px; font-size: 12.5px; color: var(--jf-text-secondary); }
+
+.tc-section-label { margin: 18px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--jf-text-muted); }
+
+.tc-outcomes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.tc-outcome {
+  --tone: var(--jf-text-secondary);
+  padding: 11px 12px; cursor: pointer; text-align: left; font-size: 13.5px; font-weight: 600;
+  border: 1px solid var(--jf-border); border-left: 4px solid var(--tone); border-radius: var(--jf-radius-md);
+  background: var(--jf-surface); color: var(--jf-text); transition: all 0.12s ease;
+}
+.tc-outcome:hover { border-color: var(--tone); }
+.tc-outcome.is-active { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 14%, var(--jf-surface)); box-shadow: 0 0 0 1px var(--tone) inset; }
+.tc-tone-success { --tone: var(--jf-success); }
+.tc-tone-info { --tone: var(--jf-info); }
+.tc-tone-warning { --tone: var(--jf-warning); }
+.tc-tone-danger { --tone: var(--jf-danger); }
+.tc-tone-neutral { --tone: var(--jf-text-muted); }
+
+.tc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tc-chip {
+  padding: 6px 12px; cursor: pointer; font-size: 13px; border: 1px solid var(--jf-border);
+  border-radius: 999px; background: var(--jf-surface); color: var(--jf-text); transition: all 0.12s ease;
+}
+.tc-chip:hover { border-color: var(--jf-primary); }
+.tc-chip.is-active { border-color: var(--jf-primary); background: var(--jf-primary); color: var(--jf-on-primary); }
+
+.tc-save {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--jf-border-subtle);
+}
+.tc-history-note { margin-top: 2px; font-size: 13px; color: var(--jf-text); white-space: pre-wrap; }
+.tc-history-meta { margin-top: 2px; font-size: 12px; color: var(--jf-text-muted); }
+
+/* Campaign cards */
+.tc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.tc-card {
+  display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; cursor: pointer; text-align: left;
+  border: 1px solid var(--jf-border-subtle); border-radius: var(--jf-radius-lg); background: var(--jf-surface);
+  box-shadow: var(--jf-shadow-card); color: var(--jf-text); transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.tc-card:hover { border-color: var(--jf-primary); box-shadow: var(--jf-shadow-raised); }
+.tc-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.tc-card-name { font-size: 15.5px; font-weight: 700; overflow-wrap: anywhere; }
+.tc-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 12.5px; color: var(--jf-text-secondary); }
+.tc-card-numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tc-card-numbers > div { display: flex; flex-direction: column; }
+.tc-card-numbers b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.tc-card-numbers span { font-size: 11.5px; color: var(--jf-text-secondary); }
+.tc-good { color: var(--jf-success); }
+.tc-card-foot { display: flex; align-items: center; min-height: 24px; }
+.tc-empty { padding: 48px 0; border: 1px dashed var(--jf-border); border-radius: var(--jf-radius-lg); background: var(--jf-surface); }
+
+/* Campaign drawer */
+.tc-drawer { display: flex; flex-direction: column; gap: 16px; }
+.tc-drawer-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tc-drawer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tc-notes {
+  padding: 10px 14px; border-left: 3px solid var(--jf-primary); border-radius: var(--jf-radius-sm);
+  background: var(--jf-primary-soft); color: var(--jf-text); font-size: 13.5px; white-space: pre-wrap;
+}
+.tc-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; }
+.tc-box {
+  padding: 14px 16px; border: 1px solid var(--jf-border-subtle); border-radius: var(--jf-radius-lg); background: var(--jf-surface);
+}
+.tc-box-title { margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--jf-text); }
+.tc-box-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.tc-bar {
+  display: grid; grid-template-columns: 210px minmax(0, 1fr) 44px; align-items: center; gap: 10px; width: 100%;
+  padding: 4px 6px; cursor: pointer; border: 0; border-radius: var(--jf-radius-sm); background: transparent; color: var(--jf-text);
+}
+.tc-bar:hover, .tc-bar.is-active { background: var(--jf-surface-muted); }
+.tc-bar-label { text-align: left; overflow: hidden; }
+.tc-bar-n { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Wizard */
+.tc-step { display: flex; flex-direction: column; gap: 4px; }
+.tc-label { margin: 12px 0 6px; font-size: 13px; font-weight: 600; color: var(--jf-text); }
+.tc-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tc-audience { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tc-audience-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 16px; cursor: pointer; text-align: left;
+  border: 1.5px solid var(--jf-border); border-radius: var(--jf-radius-lg); background: var(--jf-surface); color: var(--jf-text);
+  transition: all 0.15s ease;
+}
+.tc-audience-card:hover { border-color: var(--jf-primary); }
+.tc-audience-card.is-active { border-color: var(--jf-primary); background: var(--jf-primary-soft); }
+.tc-audience-icon { font-size: 22px; color: var(--jf-primary-text); }
+.tc-audience-title { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; }
+.tc-audience-check { color: var(--jf-primary-text); }
+.tc-audience-text { font-size: 12.5px; line-height: 1.5; color: var(--jf-text-secondary); }
+.tc-wizard-footer { display: flex; justify-content: space-between; }
+.tc-share { margin-top: 12px; padding: 12px 14px; border-radius: var(--jf-radius-md); background: var(--jf-surface-muted); }
+.tc-review { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--jf-border-subtle); }
+.tc-review > div > div { font-weight: 600; color: var(--jf-text); overflow-wrap: anywhere; }
+
+.tc-import-summary {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 12px;
+  border: 1px solid var(--jf-border-subtle); border-radius: var(--jf-radius-md); background: var(--jf-surface-muted);
+}
+.tc-import-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.tc-row-error > td { background: color-mix(in srgb, var(--jf-danger) 8%, transparent) !important; }
+
+@media (max-width: 900px) {
+  .tc-work, .tc-two { grid-template-columns: 1fr; }
+  .tc-panel { position: static; }
+  .tc-list { max-height: 360px; }
+  .tc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .tc-audience, .tc-grid-2 { grid-template-columns: 1fr; }
+  .tc-review { grid-template-columns: 1fr 1fr; }
+  .tc-bar { grid-template-columns: 130px minmax(0, 1fr) 36px; }
+  .tc-panel { padding: 16px; }
+}
+
+/* Customers as a calling list */
+.tc-customer-count {
+  display: flex; align-items: center; gap: 8px; margin: 16px 0 8px; padding: 10px 14px;
+  border-radius: var(--jf-radius-md); background: var(--jf-primary-soft); color: var(--jf-primary-text); font-size: 14px;
+}
+.tc-radio-help { font-size: 12.5px; color: var(--jf-text-secondary); margin: 2px 0 6px; white-space: normal; }
+.tc-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }

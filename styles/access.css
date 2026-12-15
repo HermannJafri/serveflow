@@ -1,0 +1,583 @@
+/*
+ * Access Control. Colours come from the brand variables in dashboard.css, so
+ * light and dark are both handled by the same rules.
+ */
+
+.access-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.access-muted {
+  color: var(--jf-text-secondary);
+  font-size: 12px;
+}
+
+.access-center {
+  display: flex;
+  justify-content: center;
+  padding: 64px 0;
+}
+
+.access-alert {
+  margin-bottom: 12px;
+}
+
+/* ── Intro strip ─────────────────────────────────────────────────────── */
+
+.access-intro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.access-intro-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid var(--jf-border);
+  border-radius: var(--jf-radius-md);
+  background: var(--jf-surface);
+}
+
+.access-intro-step > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--jf-text);
+}
+
+.access-intro-num,
+.access-section-num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--jf-primary-soft-strong);
+  color: var(--jf-primary-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.access-tab-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Roles: list + editor ────────────────────────────────────────────── */
+
+.access-roles {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.access-role-list,
+.access-role-editor {
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-border);
+  border-radius: var(--jf-radius-lg);
+  box-shadow: var(--jf-shadow-card);
+}
+
+.access-role-list {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 180px);
+  overflow: hidden;
+}
+
+.access-role-list-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--jf-border);
+}
+
+.access-role-items {
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.access-role-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--jf-radius-md);
+  background: transparent;
+  color: var(--jf-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.access-role-item:hover {
+  background: var(--jf-surface-muted);
+}
+
+.access-role-item:focus-visible {
+  outline: 2px solid var(--jf-primary);
+  outline-offset: 1px;
+}
+
+.access-role-item.is-active {
+  background: var(--jf-primary-soft);
+  border-color: var(--dashboard-brand-border);
+}
+
+.access-role-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.access-role-item-top .ant-tag {
+  margin-inline-end: 0;
+}
+
+.access-role-name {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.access-role-meta {
+  color: var(--jf-text-secondary);
+  font-size: 12px;
+}
+
+.access-role-editor {
+  padding: 16px 18px;
+  min-width: 0;
+}
+
+.access-editor-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.access-editor-heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.access-editor-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--jf-text);
+  text-transform: capitalize;
+}
+
+.access-editor-key {
+  font-size: 11px;
+  text-transform: none;
+}
+
+.access-editor-desc.ant-typography {
+  margin: 4px 0 10px;
+}
+
+.access-editor-actions {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.access-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.access-stat {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--jf-surface-muted);
+  color: var(--jf-text-secondary);
+  font-size: 12px;
+}
+
+.access-stat strong {
+  color: var(--jf-text);
+  font-weight: 700;
+}
+
+/* ── Permission tree ─────────────────────────────────────────────────── */
+
+.access-tree {
+  border: 1px solid var(--jf-border);
+  border-radius: var(--jf-radius-md);
+  background: var(--jf-surface);
+  overflow: hidden;
+}
+
+.access-tree-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px;
+  border-bottom: 1px solid var(--jf-border);
+  background: var(--jf-surface-muted);
+}
+
+.access-tree-search {
+  flex: 1 1 240px;
+  min-width: 200px;
+}
+
+.access-tree-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--jf-border-subtle);
+}
+
+.access-tree-actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.access-tree-body.ant-tree {
+  padding: 6px 4px;
+  background: transparent;
+}
+
+.access-tree-body .ant-tree-treenode {
+  padding-block: 2px;
+}
+
+.access-tree-body .ant-tree-node-content-wrapper {
+  cursor: default;
+}
+
+.access-node {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.access-node-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.access-node-label {
+  color: var(--jf-text);
+}
+
+.access-node-label.is-container {
+  font-weight: 600;
+}
+
+.access-node.is-module > .access-node-main .access-node-label {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+  color: var(--jf-primary-text);
+}
+
+.access-node-desc {
+  color: var(--jf-text-secondary);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.access-kind {
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--jf-border);
+  color: var(--jf-text-secondary);
+}
+
+.access-kind-page {
+  color: var(--jf-primary-text);
+  border-color: var(--dashboard-brand-border);
+  background: var(--jf-primary-soft);
+}
+
+.access-kind-action {
+  color: var(--jf-warning);
+}
+
+.access-kind-widget {
+  color: var(--jf-info);
+}
+
+.access-node-sensitive {
+  color: var(--jf-warning);
+  font-size: 12px;
+}
+
+.access-node-locked {
+  color: var(--jf-text-muted);
+  font-size: 12px;
+}
+
+.access-diff.ant-tag {
+  margin-inline-end: 0;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.access-count {
+  margin-left: auto;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  background: var(--jf-surface-muted);
+  color: var(--jf-text-muted);
+}
+
+.access-count.is-part {
+  color: var(--jf-warning);
+}
+
+.access-count.is-full {
+  background: var(--jf-primary-soft);
+  color: var(--jf-primary-text);
+}
+
+/* ── Save bar ────────────────────────────────────────────────────────── */
+
+.access-savebar {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px -18px -16px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--jf-border);
+  background: var(--jf-surface-raised);
+  box-shadow: 0 -6px 16px rgba(15, 23, 42, 0.06);
+  border-radius: 0 0 var(--jf-radius-lg) var(--jf-radius-lg);
+  color: var(--jf-text);
+}
+
+.access-savebar.is-drawer {
+  margin: 16px -24px -24px;
+  padding: 12px 24px;
+  border-radius: 0;
+}
+
+.access-savebar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── People ──────────────────────────────────────────────────────────── */
+
+.access-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.access-toolbar-search {
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.access-toolbar-select {
+  min-width: 200px;
+}
+
+.access-person-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.access-person-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.access-person-name {
+  font-weight: 600;
+  color: var(--jf-text);
+}
+
+.access-avatar.ant-avatar {
+  background: var(--jf-primary-soft-strong);
+  color: var(--jf-primary-text);
+  font-weight: 600;
+  flex: none;
+}
+
+.access-scope-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.access-scope-chips .ant-tag {
+  margin-inline-end: 0;
+}
+
+.access-row {
+  cursor: pointer;
+}
+
+/* ── Drawer ──────────────────────────────────────────────────────────── */
+
+.access-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.access-person {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--jf-border);
+}
+
+.access-person-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--jf-text);
+}
+
+.access-person-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.access-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.access-section-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.access-section-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.access-section-title {
+  font-weight: 700;
+  color: var(--jf-text);
+}
+
+.access-section-hint {
+  color: var(--jf-text-secondary);
+  font-size: 12px;
+}
+
+.access-section-extra {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.access-section-extra .ant-tag {
+  margin-inline-end: 0;
+}
+
+.access-scope-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.access-hint {
+  font-size: 12px;
+}
+
+/* ── Activity ────────────────────────────────────────────────────────── */
+
+.access-audit-summary {
+  color: var(--jf-text);
+}
+
+.access-audit-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.access-audit-keys {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.access-audit-keys-title {
+  flex: none;
+  width: 70px;
+  color: var(--jf-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ── Narrow screens ──────────────────────────────────────────────────── */
+
+@media (max-width: 991px) {
+  .access-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .access-roles {
+    grid-template-columns: 1fr;
+  }
+
+  .access-role-list {
+    position: static;
+    max-height: 320px;
+  }
+}

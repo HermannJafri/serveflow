@@ -1,0 +1,320 @@
+/* ─── New Booking drawer ───────────────────────────────────────────────────── */
+/* Numbered steps on the left, a live summary of the booking on the right.
+   Theme variables throughout, so it follows light, dark and brutalist. */
+
+.nb-drawer .ant-drawer-body {
+  padding: 0;
+  background: var(--jf-canvas);
+}
+
+.nb-drawer .ant-drawer-footer {
+  padding: 12px 24px;
+  border-top: 1px solid var(--jf-border-subtle);
+  background: var(--jf-surface);
+}
+
+.nb-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.nb-title-main {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.nb-title-sub {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--jf-text-secondary);
+}
+
+.nb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+  align-items: start;
+  padding: 20px 24px 28px;
+}
+
+.nb-layout.is-narrow {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 16px;
+}
+
+.nb-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* One step */
+.nb-section {
+  border: 1px solid var(--jf-border-subtle);
+  border-radius: var(--jf-radius-lg, 14px);
+  background: var(--jf-surface);
+}
+
+.nb-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--jf-border-subtle);
+}
+
+.nb-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.nb-step-no {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--jf-primary-text);
+  background: var(--jf-primary-soft);
+}
+
+.nb-section.is-done .nb-step-no {
+  color: var(--jf-on-primary);
+  background: var(--jf-success, #16a34a);
+}
+
+.nb-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--jf-text);
+}
+
+.nb-section-hint {
+  font-size: 12px;
+  color: var(--jf-text-secondary);
+}
+
+.nb-section-body {
+  padding: 16px 18px 4px;
+}
+
+.nb-section-body .ant-form-item-label > label {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.nb-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
+.nb-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
+.nb-layout.is-narrow .nb-grid-2,
+.nb-layout.is-narrow .nb-grid-3 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A picked customer */
+.nb-customer-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--jf-border-subtle);
+  background: var(--jf-primary-soft);
+}
+
+/* Service lines */
+.nb-line {
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 1px solid var(--jf-border-subtle);
+  border-radius: 12px;
+  background: var(--jf-surface-muted);
+}
+
+.nb-line-main {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) 90px minmax(0, 1fr) 32px;
+  gap: 8px;
+  align-items: center;
+}
+
+.nb-layout.is-narrow .nb-line-main {
+  grid-template-columns: minmax(0, 1fr) 80px 110px 32px;
+}
+
+.nb-line-labels {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) 90px minmax(0, 1fr) 32px;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 0 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--jf-text-muted, var(--jf-text-secondary));
+}
+
+.nb-layout.is-narrow .nb-line-labels {
+  grid-template-columns: minmax(0, 1fr) 80px 110px 32px;
+}
+
+.nb-line-extra {
+  margin-top: 8px;
+}
+
+.nb-add-line {
+  margin-bottom: 16px;
+}
+
+/* Time */
+.nb-time-switch {
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+/* Summary */
+.nb-summary {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--jf-border-subtle);
+  border-radius: var(--jf-radius-lg, 14px);
+  background: var(--jf-surface);
+  overflow: hidden;
+}
+
+.nb-layout.is-narrow .nb-summary {
+  position: static;
+}
+
+.nb-summary-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--jf-border-subtle);
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--jf-surface-muted);
+}
+
+.nb-summary-block {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--jf-border-subtle);
+}
+
+.nb-summary-block:last-child {
+  border-bottom: 0;
+}
+
+.nb-summary-label {
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--jf-text-muted, var(--jf-text-secondary));
+}
+
+.nb-summary-value {
+  font-size: 13.5px;
+  color: var(--jf-text);
+  word-break: break-word;
+}
+
+.nb-summary-empty {
+  font-size: 13px;
+  color: var(--jf-text-muted, var(--jf-text-secondary));
+}
+
+.nb-money-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 13px;
+}
+
+.nb-money-row span:first-child {
+  color: var(--jf-text-secondary);
+}
+
+.nb-money-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--jf-border);
+  font-weight: 700;
+}
+
+.nb-money-total strong {
+  font-size: 20px;
+  color: var(--jf-text);
+}
+
+.nb-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nb-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--jf-text-secondary);
+}
+
+.nb-checklist li.is-done {
+  color: var(--jf-text);
+}
+
+.nb-checklist .anticon {
+  font-size: 14px;
+  color: var(--jf-border);
+}
+
+.nb-checklist li.is-done .anticon {
+  color: var(--jf-success, #16a34a);
+}
+
+.nb-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nb-footer-total {
+  font-size: 13px;
+  color: var(--jf-text-secondary);
+}
+
+.nb-footer-total strong {
+  margin-left: 6px;
+  font-size: 16px;
+  color: var(--jf-text);
+}

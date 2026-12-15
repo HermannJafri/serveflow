@@ -1,0 +1,152 @@
+/*
+ * A plain document page, not a dashboard screen.
+ *
+ * Whoever opens this is either a Play reviewer or someone who tapped a link in
+ * the app to find out what happens to their Aadhaar photograph, so it is built
+ * to be read: one column, real line height, no chrome, and light regardless of
+ * the operator theme the rest of this app carries.
+ */
+.page {
+  min-height: 100vh;
+  padding: 32px 16px 64px;
+  background: var(--jf-canvas);
+  color: var(--jf-text);
+}
+
+.sheet {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 36px 28px;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-border-subtle);
+  border-radius: 14px;
+}
+
+.header {
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--jf-border-subtle);
+}
+
+.brand {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jf-primary-text);
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.audience {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--jf-text-secondary);
+}
+
+.body {
+  font-size: 15.5px;
+  line-height: 1.72;
+  /* Stated rather than inherited: the dashboard's global stylesheet tints body
+     text for its own dark chrome, which on a white sheet reads as though every
+     paragraph were a link. */
+  color: var(--jf-text);
+}
+
+.body p,
+.body li,
+.body td,
+.body th {
+  color: var(--jf-text);
+}
+
+.body h2,
+.body h3,
+.body h4 {
+  color: var(--jf-text);
+}
+
+.body h2 {
+  margin: 32px 0 10px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.body h3 {
+  margin: 24px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.body p {
+  margin: 0 0 14px;
+}
+
+.body ul,
+.body ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.body li {
+  margin-bottom: 8px;
+}
+
+.body a {
+  color: var(--jf-primary-text);
+}
+
+.body strong {
+  font-weight: 650;
+}
+
+/* A wide table must scroll inside the sheet rather than widen the page. */
+.body table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.body th,
+.body td {
+  padding: 8px 12px;
+  text-align: left;
+  border: 1px solid var(--jf-border-subtle);
+}
+
+.missing {
+  padding: 24px 0;
+  font-size: 15px;
+  color: var(--jf-text-secondary);
+}
+
+.footer {
+  padding-top: 20px;
+  margin-top: 32px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--jf-text-muted);
+  border-top: 1px solid var(--jf-border-subtle);
+}
+
+.footer a,
+.missing a {
+  color: var(--jf-primary-text);
+}
+
+@media (max-width: 640px) {
+  .sheet {
+    padding: 28px 20px 22px;
+  }
+
+  .title {
+    font-size: 25px;
+  }
+}

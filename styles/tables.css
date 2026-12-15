@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Tables — layout and scrolling only.
+
+   Every table colour (header, rows, hover, selection, pinned columns, borders)
+   comes from the AntD Table tokens in components/providers/app-providers.tsx,
+   which read constants/brand.ts. Those tokens are all SOLID colours, so AntD
+   can paint pinned, hovered and selected cells itself without anything
+   showing through.
+
+   This file used to repaint tables per theme with !important: white header
+   text in every theme, transparent cells in dark mode, a translucent hover.
+   That fought the tokens. Light-mode headers went invisible, pinned columns
+   turned see-through in dark mode, and selected rows lost their highlight.
+   Do not put colour overrides back here. Change the tokens instead.
+   ========================================================================== */
+
+.dashboard-page .ant-table-wrapper {
+  min-width: 0;
+}
+
+.dashboard-page .ant-table-container,
+.dashboard-page .ant-table-content,
+.dashboard-page .ant-table-body {
+  scrollbar-width: thin;
+  /* A visible track, not `transparent`: a bar you cannot see is a bar nobody
+     knows is there. */
+  scrollbar-color: var(--jf-scroll-thumb) var(--jf-scroll-track);
+}
+
+.dashboard-page .ant-table-content {
+  max-height: var(--dashboard-table-max-height, max(380px, calc(100vh - 252px)));
+  /* !important because AntD writes `overflow: auto hidden` inline on this
+     element for a table that only scrolls sideways. Against the cap above,
+     that hid every row past it — the Customers table rendered 21 rows into a
+     590px box and 12 of them could not be reached by any means. */
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+}
+
+.dashboard-page .ant-table-thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+.dashboard-page .ant-table-body {
+  max-height: var(--dashboard-table-max-height, max(380px, calc(100vh - 252px)));
+  overflow-y: auto;
+}
+
+/* Tables with fixed columns (e.g. Hero Details) set their own scroll.y so
+   AntD splits header/body and keeps the fixed columns in sync with the
+   scrolling body. Forcing the generic max-height/overflow above onto
+   .ant-table-content too would double-clip the table (an outer scrollbar
+   around an already-scrollable inner body), so reset it for these tables —
+   .ant-table-body still does the real scrolling. */
+.dashboard-page .hero-details-table .ant-table-content {
+  max-height: none;
+  /* Matches the !important above, which would otherwise re-clip this table. */
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+}
+
+.dashboard-page .ant-table-content::-webkit-scrollbar,
+.dashboard-page .ant-table-body::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.dashboard-page .ant-table-content::-webkit-scrollbar-track,
+.dashboard-page .ant-table-body::-webkit-scrollbar-track {
+  background: var(--jf-scroll-track);
+  border-radius: 999px;
+}
+
+.dashboard-page .ant-table-content::-webkit-scrollbar-thumb,
+.dashboard-page .ant-table-body::-webkit-scrollbar-thumb {
+  background: var(--jf-scroll-thumb);
+  border-radius: 999px;
+}
+
+.dashboard-page .ant-table-content::-webkit-scrollbar-thumb:hover,
+.dashboard-page .ant-table-body::-webkit-scrollbar-thumb:hover {
+  background: var(--jf-scroll-thumb-hover);
+}
+
+.dashboard-page .ant-table-content::-webkit-scrollbar-corner,
+.dashboard-page .ant-table-body::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Header typography only; colour and background are tokens. */
+.ant-table-thead > tr > th {
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+/* Marks where a pinned block ends, so it is clear the rest is scrolling. */
+.ant-table-cell-fix-start-shadow::after,
+.ant-table-cell-fix-end-shadow::after,
+.ant-table-cell-fix-left-last::after,
+.ant-table-cell-fix-right-first::after {
+  box-shadow: inset 10px 0 8px -8px var(--jf-pin-shadow);
+}

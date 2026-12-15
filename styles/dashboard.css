@@ -1,0 +1,3119 @@
+/* ==========================================================================
+   Jiffit dashboard — design tokens
+   --------------------------------------------------------------------------
+   Mirrors constants/brand.ts. Values here and there must agree; brand.ts is
+   the source of truth and this block is its CSS projection, for the rules in
+   this file that cannot reach the AntD theme.
+
+   Every colour below is defined for BOTH themes. A token defined only in
+   :root is the exact bug that was breaking screens in dark mode — a light
+   surface leaking through because nothing overrode it.
+
+   Brand: Clean-digo #470066 · Squeaky Blue #66ADFF · Ripe Plum #803BA3
+          Sunny Day #F0A202
+   ========================================================================== */
+
+/* Tokens are declared on :root ONLY. Re-declaring them on .dashboard-shell
+   (as this file used to) pins the light values on an element INSIDE <html>,
+   so the dark values on [data-theme="dark"] never reach anything in the app:
+   AntD went dark via its JS tokens while every --jf-* surface stayed light. */
+:root {
+  color-scheme: light;
+  /* Brand ramp */
+  --jf-purple-50: #faf5fd;
+  --jf-purple-100: #f3e8fa;
+  --jf-purple-200: #e4ccf3;
+  --jf-purple-300: #cfa6e8;
+  --jf-purple-400: #b478d6;
+  --jf-purple-500: #803ba3;
+  --jf-purple-600: #6b2e8b;
+  --jf-purple-700: #592274;
+  --jf-purple-800: #470066;
+  --jf-purple-900: #33004a;
+
+  --jf-blue-100: #dbecff;
+  --jf-blue-400: #66adff;
+  --jf-blue-600: #2472d6;
+  --jf-amber-100: #fdefc4;
+  --jf-amber-400: #f0a202;
+  --jf-amber-500: #d18a02;
+
+  /* Semantic — light */
+  --jf-primary: var(--jf-purple-800);
+  --jf-primary-hover: var(--jf-purple-700);
+  --jf-primary-text: var(--jf-purple-700);
+  --jf-primary-soft: var(--jf-purple-50);
+  --jf-primary-soft-strong: var(--jf-purple-100);
+  --jf-on-primary: #ffffff;
+
+  --jf-info: #2472d6;
+  --jf-success: #047857;
+  --jf-warning: #825304;
+  --jf-danger: #dc2626;
+
+  --jf-canvas: #f8fafc;
+  --jf-surface: #ffffff;
+  --jf-surface-raised: #ffffff;
+  --jf-surface-muted: #f1f5f9;
+
+  --jf-text: #0f172a;
+  --jf-text-secondary: #475569;
+  --jf-text-muted: #64748b;
+
+  --jf-border: #e2e8f0;
+  --jf-border-subtle: #f1f5f9;
+
+  --jf-sidebar: #470066;
+  --jf-sidebar-text: rgba(255, 255, 255, 0.88);
+  --jf-sidebar-text-muted: rgba(255, 255, 255, 0.7);
+  --jf-sidebar-group-label: rgba(255, 255, 255, 0.7);
+  --jf-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --jf-sidebar-active: rgba(255, 255, 255, 0.16);
+  --jf-sidebar-border: rgba(255, 255, 255, 0.1);
+
+  --jf-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --jf-shadow-raised: 0 10px 28px rgba(15, 23, 42, 0.1);
+
+  --jf-radius-sm: 6px;
+  --jf-radius-md: 10px;
+  --jf-radius-lg: 14px;
+
+  --jf-scroll-thumb: rgba(71, 0, 102, 0.42);
+  --jf-scroll-thumb-hover: rgba(71, 0, 102, 0.62);
+  --jf-scroll-track: rgba(71, 0, 102, 0.07);
+  --jf-pin-shadow: rgba(15, 23, 42, 0.12);
+
+  /* ---- Legacy aliases -------------------------------------------------
+     Names the rest of this file already uses, now pointing at the brand
+     tokens above so old rules pick up the new palette without being
+     rewritten one by one. */
+  --dashboard-brand: var(--jf-primary);
+  --dashboard-brand-strong: var(--jf-purple-900);
+  --dashboard-brand-soft: var(--jf-primary-soft);
+  --dashboard-brand-soft-strong: var(--jf-primary-soft-strong);
+  --dashboard-brand-border: rgba(71, 0, 102, 0.16);
+  --dashboard-table-header: var(--jf-surface-muted);
+  --dashboard-table-header-border: var(--jf-border);
+  --dashboard-table-hover: rgba(71, 0, 102, 0.04);
+  --dashboard-table-hover-strong: rgba(71, 0, 102, 0.1);
+  --dashboard-calendar-hover: var(--jf-purple-700);
+  --dashboard-calendar-today: var(--jf-purple-500);
+  --dashboard-calendar-selected: var(--jf-purple-800);
+  --dashboard-surface: var(--jf-surface);
+  --dashboard-surface-muted: var(--jf-surface-muted);
+  --dashboard-calendar-text: var(--jf-text);
+  --dashboard-calendar-text-muted: var(--jf-text-muted);
+  --dashboard-calendar-border: var(--jf-border);
+  --dashboard-calendar-weekdays-color: var(--jf-text-secondary);
+  --dashboard-calendar-divider: var(--jf-border-subtle);
+}
+
+[data-theme="dark"] {
+  /* The semantic variables come from darkThemeCss in constants/brand.ts. */
+  color-scheme: dark;
+  --jf-scroll-thumb: rgba(180, 120, 214, 0.5);
+  --jf-scroll-thumb-hover: rgba(180, 120, 214, 0.75);
+  --jf-scroll-track: rgba(255, 255, 255, 0.06);
+  --jf-pin-shadow: rgba(0, 0, 0, 0.5);
+
+  --dashboard-brand: var(--jf-primary);
+  --dashboard-brand-strong: var(--jf-purple-500);
+  --dashboard-brand-soft: var(--jf-primary-soft);
+  --dashboard-brand-soft-strong: var(--jf-primary-soft-strong);
+  --dashboard-brand-border: rgba(180, 120, 214, 0.28);
+  --dashboard-table-header: var(--jf-surface-muted);
+  --dashboard-table-header-border: var(--jf-border);
+  --dashboard-table-hover: rgba(180, 120, 214, 0.08);
+  --dashboard-table-hover-strong: rgba(180, 120, 214, 0.16);
+  --dashboard-calendar-hover: var(--jf-purple-400);
+  --dashboard-calendar-today: var(--jf-blue-400);
+  --dashboard-calendar-selected: var(--jf-purple-500);
+  --dashboard-surface: var(--jf-surface);
+  --dashboard-surface-muted: var(--jf-canvas);
+  --dashboard-calendar-text: var(--jf-text);
+  --dashboard-calendar-text-muted: var(--jf-text-muted);
+  --dashboard-calendar-border: var(--jf-border);
+  --dashboard-calendar-weekdays-color: var(--jf-text-secondary);
+  --dashboard-calendar-divider: var(--jf-border-subtle);
+}
+
+/* ==========================================================================
+   Jiffit mode — the brand book wearing the dashboard.
+
+   Clean-digo #470066 carries the chrome, white carries the content ("the white
+   associates with the aspect of cleanliness and originality"), Squeaky Blue
+   #66ADFF is the accent and Sunny Day #F0A202 the pop.
+
+   Where a brand colour is a FILL it keeps its exact hex. Where it is TEXT it
+   steps down its own ramp, because on white Squeaky Blue measures 2.3:1 and
+   Sunny Day 2.1:1 — the book itself says not to use combinations that fail
+   accessibility, and its own pages put dark purple on those panels, not white.
+
+   Mirrors JIFFIT in constants/brand.ts. The two must agree.
+   ========================================================================== */
+[data-theme="jiffit"] {
+  --jf-primary: #470066;
+  --jf-primary-hover: #803ba3;
+  --jf-primary-text: #470066;
+  --jf-primary-soft: #faf5fd;
+  --jf-primary-soft-strong: #f3e8fa;
+  --jf-on-primary: #ffffff;
+
+  --jf-info: #2472d6;
+  --jf-success: #047857;
+  --jf-warning: #825304;
+  --jf-danger: #dc2626;
+
+  --jf-canvas: #f4f7ff;
+  --jf-surface: #ffffff;
+  --jf-surface-raised: #ffffff;
+  --jf-surface-muted: #eef4ff;
+
+  --jf-text: #241033;
+  --jf-text-secondary: #5b4a69;
+  --jf-text-muted: #6f5f7d;
+
+  --jf-border: #9b7eaa;
+  --jf-border-subtle: #e7dcef;
+
+  --jf-sidebar: #470066;
+  --jf-sidebar-text: #ede4f2;
+  --jf-sidebar-text-muted: #c3aecd;
+  --jf-sidebar-group-label: #a98fb6;
+  --jf-sidebar-hover: rgba(255, 255, 255, 0.1);
+  --jf-sidebar-active: rgba(102, 173, 255, 0.2);
+  --jf-sidebar-border: rgba(255, 255, 255, 0.12);
+
+  --jf-shadow-card: 0 1px 2px rgba(71, 0, 102, 0.1), 0 1px 3px rgba(71, 0, 102, 0.08);
+  --jf-shadow-raised: 0 12px 32px rgba(71, 0, 102, 0.18);
+
+  --jf-scroll-thumb: rgba(128, 59, 163, 0.45);
+  --jf-scroll-thumb-hover: rgba(71, 0, 102, 0.7);
+  --jf-scroll-track: rgba(71, 0, 102, 0.06);
+  --jf-pin-shadow: rgba(71, 0, 102, 0.28);
+
+  --dashboard-brand: var(--jf-primary);
+  --dashboard-brand-strong: var(--jf-purple-500);
+  --dashboard-brand-soft: var(--jf-primary-soft);
+  --dashboard-brand-soft-strong: var(--jf-primary-soft-strong);
+  --dashboard-brand-border: rgba(71, 0, 102, 0.22);
+  --dashboard-table-header: var(--jf-surface-muted);
+  --dashboard-table-header-border: var(--jf-border-subtle);
+  --dashboard-table-hover: #f7f2fb;
+  --dashboard-table-hover-strong: #efe6f6;
+  --dashboard-calendar-hover: var(--jf-purple-500);
+  --dashboard-calendar-today: var(--jf-blue-400);
+  --dashboard-calendar-selected: var(--jf-purple-800);
+  --dashboard-surface: var(--jf-surface);
+  --dashboard-surface-muted: var(--jf-canvas);
+  --dashboard-calendar-text: var(--jf-text);
+  --dashboard-calendar-text-muted: var(--jf-text-muted);
+  --dashboard-calendar-border: var(--jf-border-subtle);
+  --dashboard-calendar-weekdays-color: var(--jf-text-secondary);
+  --dashboard-calendar-divider: var(--jf-border-subtle);
+}
+
+/* The book's type hierarchy: Sofia Sans Black Italic for headings, Regular for
+   body. Only this mode — light and dark keep the working font. Weight 900 and
+   the italic are what make a Jiffit heading a Jiffit heading. */
+[data-theme="jiffit"] h1,
+[data-theme="jiffit"] h2,
+[data-theme="jiffit"] h3,
+[data-theme="jiffit"] h4,
+[data-theme="jiffit"] .ant-typography h1,
+[data-theme="jiffit"] .ant-typography h2,
+[data-theme="jiffit"] .ant-typography h3,
+[data-theme="jiffit"] .ant-typography h4,
+[data-theme="jiffit"] .ant-page-header-heading-title,
+[data-theme="jiffit"] .ant-card-head-title,
+[data-theme="jiffit"] .ant-drawer-title,
+[data-theme="jiffit"] .ant-modal-title {
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+/* The brand's forward tilt, on the one mark that is ours to tilt. Kept off
+   everything else: the book asks for the lean on iconography, not on the
+   whole interface. */
+[data-theme="jiffit"] .verification-tag {
+  font-style: italic;
+}
+
+.dashboard-shell {
+  min-height: 100vh;
+}
+
+.modal-footer-right {
+  text-align: right;
+}
+
+.modal-scroll-body {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.heroes-page-header {
+  margin-bottom: 24px;
+}
+
+.heroes-page-header .ant-typography {
+  margin: 0;
+}
+
+.verification-tag {
+  margin-left: 4px;
+}
+
+/* Scope the font and token migration to the shell controls, Home and
+   their Ant Design portals. Other pages still use the original theme. */
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:is(.dashboard-sidebar, .dashboard-header, .jf-overview, .jf-desk-popup) {
+  --desk-font: Inter, system-ui, sans-serif;
+  --desk-feedback: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --jf-radius-md: 8px;
+  --jf-radius-lg: 12px;
+
+  --neo-ink: var(--jf-border);
+  --neo-border: 1px;
+  --neo-border-strong: 1px;
+  --neo-radius: var(--jf-radius-lg);
+  --neo-radius-control: var(--jf-radius-md);
+  --neo-shadow-sm: none;
+  --neo-shadow: none;
+  --neo-shadow-lg: none;
+  font-family: var(--desk-font);
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.dashboard-sidebar, .dashboard-header, .jf-overview, .jf-desk-popup)
+  :is(.ant-menu, .ant-btn, .ant-picker, .ant-segmented, .ant-select, .ant-avatar,
+      .ant-typography, .ant-dropdown-menu, .ant-select-item, .ant-picker-panel, input) {
+  font-family: var(--desk-font);
+}
+
+[data-theme="light"] :is(.dashboard-sidebar, .dashboard-header, .jf-overview, .jf-desk-popup) {
+  --jf-border: #e2e8f0;
+  --jf-shadow-raised: 0 8px 24px rgba(15, 23, 42, 0.1);
+}
+
+.jf-desk-popup {
+  --neo-shadow: var(--jf-shadow-raised);
+  font-family: var(--desk-font);
+}
+
+[data-theme="light"] .jf-desk-popup :is(.ant-btn, .ant-tag, .ant-select-item-option-selected) {
+  font-weight: 500;
+  box-shadow: none;
+  transform: none;
+}
+
+[data-theme="light"] :is(.dashboard-header, .dashboard-sidebar, .jf-overview) :is(.ant-avatar, .ant-badge-count, .ant-badge-dot) {
+  border: 0;
+}
+
+:is(.dashboard-header, .dashboard-sidebar, .jf-overview, .jf-desk-popup) :focus-visible {
+  outline: 2px solid var(--jf-purple-500);
+  outline-offset: 2px;
+}
+
+.dashboard-sidebar :is(.ant-menu-item, .dashboard-brand):focus-visible {
+  outline-color: var(--jf-amber-400);
+  outline-offset: -2px;
+}
+
+/* ── Shell: sidebar ─────────────────────────────────────────────────────────
+   A flat brand surface in both themes (Clean-digo / near-black violet). Only
+   the menu scrolls; the brand row stays pinned. */
+.dashboard-sidebar {
+  position: sticky !important;
+  top: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--jf-sidebar) !important;
+  border-inline-end: 1px solid var(--jf-sidebar-border);
+  z-index: 100;
+}
+
+.dashboard-sidebar .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Below 992px the sidebar is an overlay drawer over the content. */
+.dashboard-sidebar.dashboard-sidebar-mobile {
+  position: fixed !important;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 1001;
+  box-shadow: var(--jf-shadow-raised);
+}
+
+.dashboard-sidebar-mobile[inert] {
+  visibility: hidden;
+  border: 0;
+}
+
+.dashboard-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(10, 4, 16, 0.45);
+}
+
+.dashboard-brand {
+  all: unset;
+  box-sizing: border-box;
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--jf-sidebar-border);
+  cursor: pointer;
+}
+
+.dashboard-brand:focus-visible {
+  outline: 2px solid var(--jf-blue-400);
+  outline-offset: -2px;
+}
+
+.dashboard-brand-collapsed {
+  justify-content: center;
+  padding: 0;
+}
+
+.product-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font: 720 22px/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: -0.045em;
+  color: var(--jf-primary-text);
+  white-space: nowrap;
+}
+
+.product-wordmark::after {
+  content: "";
+  width: 0.22em;
+  height: 0.22em;
+  margin-left: 0.08em;
+  border-radius: 1px;
+  background: var(--jf-amber-400);
+}
+
+.dashboard-brand .product-wordmark {
+  color: var(--jf-sidebar-active-text, #fff);
+  margin-inline: 8px;
+}
+
+.dashboard-brand-collapsed .product-wordmark {
+  font-size: 18px;
+  margin: 0;
+}
+
+.login-brand-logo .product-wordmark {
+  font-size: 28px;
+}
+
+.login-theme {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+
+.dashboard-sidebar .ant-menu {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 0 20px;
+  background: transparent !important;
+  border: none !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.dashboard-sidebar .ant-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dashboard-sidebar .ant-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dashboard-sidebar .ant-menu::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+}
+
+.dashboard-sidebar .ant-menu-item-group-title {
+  padding: 20px 24px 8px !important;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--jf-sidebar-group-label) !important;
+}
+
+.dashboard-sidebar .ant-menu-item-group:first-child .ant-menu-item-group-title {
+  padding-top: 8px !important;
+}
+
+.dashboard-sidebar .ant-menu-item-divider {
+  margin: 8px 16px !important;
+  border-color: var(--jf-sidebar-border) !important;
+}
+
+.dashboard-sidebar .ant-menu-item {
+  position: relative;
+  font-weight: 400;
+  transition: color var(--desk-feedback), background-color var(--desk-feedback);
+}
+
+.dashboard-sidebar .ant-menu-item-selected {
+  font-weight: 500;
+}
+
+/* Sunny Day accent bar on the active item: the brand contrast colour. */
+.dashboard-sidebar .ant-menu-item-selected::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 0 3px 3px 0;
+  background: var(--jf-amber-400);
+}
+
+.dashboard-menu-label-with-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Shell: header ──────────────────────────────────────────────────────── */
+.dashboard-shell .dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  height: 60px;
+  line-height: normal !important;
+  padding: 0 24px 0 16px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--jf-surface);
+  border-bottom: 1px solid var(--jf-border);
+}
+
+.dashboard-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dashboard-header-toggle,
+.dashboard-header-icon-btn {
+  color: var(--jf-text-secondary) !important;
+  font-size: 16px;
+}
+
+.dashboard-header-titles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.dashboard-header-eyebrow {
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--jf-text-muted);
+}
+
+.dashboard-header-eyebrow::after {
+  content: "/";
+  margin-left: 12px;
+  color: var(--jf-text-muted);
+}
+
+.dashboard-header-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--jf-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dashboard-user-trigger {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color var(--desk-feedback);
+}
+
+.dashboard-user-trigger:hover,
+.dashboard-user-trigger:focus-visible {
+  background: var(--jf-surface-muted);
+}
+
+.dashboard-user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  max-width: 160px;
+}
+
+.dashboard-user-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--jf-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard-user-role {
+  font-size: 12px;
+  text-transform: lowercase;
+  color: var(--jf-text-secondary);
+}
+
+.dashboard-user-role::first-letter {
+  text-transform: uppercase;
+}
+
+.dashboard-user-chevron {
+  font-size: 12px;
+  color: var(--jf-text-secondary);
+}
+
+.dashboard-user-menu-identity {
+  cursor: default !important;
+}
+
+.dashboard-user-menu-name {
+  font-weight: 500;
+  color: var(--jf-text);
+}
+
+.dashboard-user-menu-sub {
+  font-size: 12px;
+  color: var(--jf-text-secondary);
+}
+
+@media (max-width: 991px) {
+  .dashboard-user-meta,
+  .dashboard-user-chevron,
+  .dashboard-header-eyebrow {
+    display: none;
+  }
+}
+
+/* Dashboard forms should feel like edit pages inside the content area. */
+.ant-drawer {
+  top: 64px !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: var(--dashboard-sidebar-current-width, 240px) !important;
+  width: calc(100vw - var(--dashboard-sidebar-current-width, 240px)) !important;
+  height: calc(100vh - 64px) !important;
+}
+
+.ant-drawer .ant-drawer-content-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  box-shadow: none;
+}
+
+.ant-drawer .ant-drawer-content {
+  background: var(--dashboard-surface-muted);
+}
+
+.ant-drawer .ant-drawer-wrapper-body {
+  min-height: calc(100vh - 64px);
+}
+
+.ant-drawer .ant-drawer-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  min-height: 64px;
+  padding: 16px 32px;
+  background: var(--dashboard-surface);
+  border-bottom: 1px solid var(--dashboard-brand-border);
+}
+
+.ant-drawer .ant-drawer-close {
+  width: 36px;
+  height: 36px;
+  margin-inline-end: 12px;
+  border: 1px solid var(--dashboard-brand-border);
+  border-radius: 999px;
+  color: var(--jf-primary-text);
+}
+
+.ant-drawer .ant-drawer-close:hover {
+  color: var(--dashboard-brand-strong);
+  background: var(--dashboard-brand-soft);
+}
+
+.ant-drawer .ant-drawer-body {
+  width: 100%;
+  margin: 0;
+  padding: 24px 32px 40px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--jf-scroll-thumb) var(--jf-scroll-track);
+}
+
+.ant-drawer .ant-drawer-body > * {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ant-drawer .ant-drawer-body::-webkit-scrollbar,
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-body::-webkit-scrollbar,
+.ant-table-body::-webkit-scrollbar,
+.wallet-rail-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.ant-drawer .ant-drawer-body::-webkit-scrollbar-track,
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-body::-webkit-scrollbar-track,
+.ant-table-body::-webkit-scrollbar-track,
+.wallet-rail-scroll::-webkit-scrollbar-track {
+  background: var(--jf-scroll-track);
+  border-radius: 999px;
+}
+
+.ant-drawer .ant-drawer-body::-webkit-scrollbar-thumb,
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-body::-webkit-scrollbar-thumb,
+.ant-table-body::-webkit-scrollbar-thumb,
+.wallet-rail-scroll::-webkit-scrollbar-thumb {
+  background: var(--jf-scroll-thumb);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+.ant-drawer .ant-drawer-body::-webkit-scrollbar-thumb:hover,
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-body::-webkit-scrollbar-thumb:hover,
+.ant-table-body::-webkit-scrollbar-thumb:hover,
+.wallet-rail-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--jf-scroll-thumb-hover);
+  background-clip: padding-box;
+}
+
+.ant-drawer .ant-drawer-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  padding: 14px 32px;
+  background: var(--dashboard-surface);
+  border-top: 1px solid var(--dashboard-brand-border);
+}
+
+@media (max-width: 768px) {
+  .ant-drawer .ant-drawer-header,
+  .ant-drawer .ant-drawer-footer {
+    padding-inline: 16px;
+  }
+
+  .ant-drawer .ant-drawer-body {
+    padding: 16px 12px 32px;
+  }
+}
+
+/* Normal create/edit modals should also open as content-area pages.
+   Keep confirm dialogs, and modals explicitly opted out (like the
+   pre-login attendance-capture modal, which isn't part of the dashboard
+   shell and has no sidebar to size against), compact and centered. */
+.ant-modal-root .ant-modal-wrap:has(.ant-modal:not(.ant-modal-confirm):not(.attendance-capture-modal)) {
+  top: 64px;
+  right: 0;
+  bottom: 0;
+  left: var(--dashboard-sidebar-current-width, 240px);
+  width: calc(100vw - var(--dashboard-sidebar-current-width, 240px));
+  height: calc(100vh - 64px);
+  overflow: hidden;
+}
+
+.ant-modal-root .ant-modal:not(.ant-modal-confirm):not(.attendance-capture-modal) {
+  top: 0;
+  width: 100% !important;
+  max-width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* height, not min-height alone.
+   These modals open as full-page panels, and the body below scrolls by being
+   a flex child with overflow-y: auto. That only works when the column it sits
+   in is actually bounded: with min-height alone the content grew past the
+   wrapper, the body sized itself to its content instead of the space left,
+   and the wrapper's overflow: hidden simply cut the rest off. A long form —
+   Edit Hub, with its areas and its map — lost everything below the fold,
+   including the buttons. */
+.ant-modal-root .ant-modal:not(.ant-modal-confirm):not(.attendance-capture-modal) .ant-modal-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  height: 100%;
+  max-height: 100%;
+  padding: 0;
+  background: var(--dashboard-surface-muted);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ant-modal-root .ant-modal:not(.ant-modal-confirm):not(.attendance-capture-modal) .ant-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: 0;
+  padding: 16px 32px;
+  background: var(--dashboard-surface);
+  border-bottom: 1px solid var(--dashboard-brand-border);
+  border-radius: 0;
+}
+
+.ant-modal-root .ant-modal:not(.ant-modal-confirm):not(.attendance-capture-modal) .ant-modal-close {
+  top: 14px;
+  right: 28px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--dashboard-brand-border);
+  border-radius: 999px;
+  color: var(--jf-primary-text);
+}
+
+.ant-modal-root .ant-modal:not(.ant-modal-confirm):not(.attendance-capture-modal) .ant-modal-close:hover {
+  color: var(--dashboard-brand-strong);
+  background: var(--dashboard-brand-soft);
+}
+
+.ant-modal-root .ant-modal:not(.ant-modal-confirm):not(.attendance-capture-modal) .ant-modal-body {
+  flex: 1 1 auto;
+  /* A flex item will not shrink below its content without this, so the
+     overflow-y below would never have anything to do. */
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  padding: 24px 32px 40px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--jf-scroll-thumb) var(--jf-scroll-track);
+}
+
+.ant-modal-root .ant-modal:not(.ant-modal-confirm):not(.attendance-capture-modal) .ant-modal-body > * {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ant-modal-root .ant-modal:not(.ant-modal-confirm):not(.attendance-capture-modal) .ant-modal-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  margin: 0;
+  padding: 14px 32px;
+  background: var(--dashboard-surface);
+  border-top: 1px solid var(--dashboard-brand-border);
+}
+
+.ant-drawer .ant-drawer-body > .ant-form-vertical,
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-body > .ant-form-vertical {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px 18px;
+  align-items: start;
+}
+
+.ant-drawer .ant-drawer-body > .ant-form-vertical > .ant-form-item,
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-body > .ant-form-vertical > .ant-form-item {
+  min-width: 0;
+  margin-bottom: 8px;
+}
+
+.ant-drawer .ant-drawer-body > .ant-form-vertical > :not(.ant-form-item),
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-body > .ant-form-vertical > :not(.ant-form-item) {
+  grid-column: 1 / -1;
+}
+
+.ant-drawer .ant-drawer-body > .ant-form-vertical > .ant-form-item:has(textarea),
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-body > .ant-form-vertical > .ant-form-item:has(textarea) {
+  grid-column: span 2;
+}
+
+.ant-drawer .ant-form-vertical .ant-form-item-extra,
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-form-vertical .ant-form-item-extra {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.ant-drawer .ant-form-vertical .ant-input,
+.ant-drawer .ant-form-vertical .ant-input-number,
+.ant-drawer .ant-form-vertical .ant-picker,
+.ant-drawer .ant-form-vertical .ant-select-selector,
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-form-vertical .ant-input,
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-form-vertical .ant-input-number,
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-form-vertical .ant-picker,
+.ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-form-vertical .ant-select-selector {
+  min-height: 36px;
+}
+
+.ant-drawer .ant-drawer-body > .service-core-form,
+.ant-drawer .ant-drawer-body > .hero-form-grid {
+  max-width: 1040px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.ant-drawer .hero-form-grid > .ant-typography {
+  grid-column: 1 / -1;
+  margin: 8px 0 2px !important;
+  padding-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ant-drawer .hero-form-grid > .ant-row {
+  display: contents;
+}
+
+.ant-drawer .ant-drawer-body > .dashboard-compact-form > .ant-row {
+  display: contents;
+}
+
+.ant-drawer .hero-form-grid > .ant-row > .ant-col,
+.ant-drawer .ant-drawer-body > .dashboard-compact-form > .ant-row > .ant-col {
+  width: auto !important;
+  max-width: none !important;
+  flex: initial !important;
+  min-width: 0;
+}
+
+.ant-drawer .hero-form-grid .ant-form-item {
+  margin-bottom: 8px;
+}
+
+.ant-drawer .hero-form-grid .ant-radio-group {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+@media (max-width: 768px) {
+  .ant-modal-root .ant-modal-wrap:has(.ant-modal:not(.ant-modal-confirm):not(.attendance-capture-modal)) {
+    left: 0;
+    width: 100vw;
+  }
+
+  .ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-header,
+  .ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-footer {
+    padding-inline: 16px;
+  }
+
+  .ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-close {
+    right: 12px;
+  }
+
+  .ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-body {
+    padding: 16px 12px 32px;
+  }
+
+  .ant-drawer .ant-drawer-body > .ant-form-vertical,
+  .ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-body > .ant-form-vertical {
+    grid-template-columns: 1fr;
+  }
+
+  .ant-drawer .ant-drawer-body > .ant-form-vertical > .ant-form-item:has(textarea),
+  .ant-modal-root .ant-modal:not(.ant-modal-confirm) .ant-modal-body > .ant-form-vertical > .ant-form-item:has(textarea) {
+    grid-column: 1;
+  }
+}
+
+[data-theme="light"] .dashboard-header .header-calendar-trigger {
+  color: var(--jf-text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+.header-calendar-time::before {
+  content: "·";
+  margin-right: 8px;
+}
+
+.header-calendar-panel {
+  width: 360px;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100dvh - 112px);
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.header-calendar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.header-calendar-weekdays,
+.header-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.header-calendar-weekdays {
+  margin-bottom: 8px;
+  color: var(--dashboard-calendar-weekdays-color);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.header-calendar-grid {
+  gap: 4px;
+}
+
+.header-calendar-day {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 1px solid var(--dashboard-calendar-border);
+  border-radius: 8px;
+  background: var(--dashboard-surface);
+  color: var(--dashboard-calendar-text);
+  cursor: pointer;
+  font: inherit;
+  transition:
+    border-color var(--desk-feedback),
+    background-color var(--desk-feedback);
+}
+
+.header-calendar-day:hover {
+  border-color: var(--dashboard-calendar-hover);
+}
+
+.header-calendar-day.is-muted {
+  color: var(--dashboard-calendar-text-muted);
+  background: var(--dashboard-surface-muted);
+}
+
+.header-calendar-day.is-today {
+  border-color: var(--dashboard-calendar-today);
+}
+
+.header-calendar-day.is-selected {
+  background: var(--dashboard-calendar-selected);
+  border-color: var(--dashboard-calendar-selected);
+  color: #fff;
+}
+
+.header-calendar-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  display: flex;
+  gap: 3px;
+  transform: translateX(-50%);
+}
+
+.header-calendar-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.header-calendar-events {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--dashboard-calendar-divider);
+}
+
+.header-calendar-event {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-content {
+  min-height: calc(100vh - 60px);
+  padding: 24px;
+  overflow-x: hidden;
+  background: var(--jf-canvas) !important;
+}
+
+@media (max-width: 575px) {
+  .dashboard-content {
+    padding: 16px 12px;
+  }
+}
+
+.dashboard-page {
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  /* How much of the screen a page table gets before it starts scrolling.
+     310px of reserved chrome was more than the page actually uses — header,
+     title, toolbar and pagination come to nearer 250 — so every table stopped
+     about a row and a half short of the fold and left a band of empty canvas
+     under it. The floor keeps a table usable on a laptop in a short window,
+     where subtracting a fixed 250 would leave almost nothing. */
+  --dashboard-table-max-height: max(380px, calc(100vh - 252px));
+}
+
+.dashboard-page .ant-tabs-nav {
+  margin-bottom: 16px;
+}
+
+.dashboard-page .ant-tabs-tab {
+  padding-block: 10px;
+}
+
+.dashboard-loading,
+.auth-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+/* ── AntD surface polish (both themes) ──────────────────────────────────────
+   Layout only; colours come from the AntD tokens. These rules used to be
+   scoped to the light theme, so dark mode had different padding and heading
+   sizes, and the light-only colour overrides fought the tokens (form error
+   messages were forced grey, inputs forced white). */
+.ant-card,
+.ant-modal-content,
+.ant-drawer-content {
+  border-color: var(--jf-border);
+}
+
+.dashboard-page .ant-card {
+  box-shadow: var(--jf-shadow-card);
+}
+
+.ant-card .ant-card-head {
+  min-height: 52px;
+  padding-inline: 20px;
+}
+
+.ant-card .ant-card-body {
+  padding: 16px 20px;
+}
+
+.ant-card-small > .ant-card-body {
+  padding: 12px 16px;
+}
+
+.dashboard-page > .ant-card,
+.dashboard-page .ant-card + .ant-card {
+  margin-top: 2px;
+}
+
+h1.ant-typography,
+h2.ant-typography,
+h3.ant-typography,
+h4.ant-typography,
+h5.ant-typography {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.dashboard-page h3.ant-typography {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.dashboard-page h4.ant-typography {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.dashboard-page h5.ant-typography {
+  font-size: 16px;
+}
+
+.ant-form-item {
+  margin-bottom: 18px;
+}
+
+.ant-descriptions-bordered .ant-descriptions-item-label,
+.ant-descriptions-bordered .ant-descriptions-item-content {
+  padding-block: 12px;
+}
+
+.ant-empty {
+  padding-block: 20px;
+}
+
+.ant-tabs-top > .ant-tabs-nav::before,
+.ant-tabs-bottom > .ant-tabs-nav::before {
+  border-color: var(--jf-border);
+}
+
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.toolbar-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.typewriter-search-input::placeholder,
+.typewriter-search-input .ant-input::placeholder,
+.typewriter-search-input input::placeholder {
+  /* The typed hint is the only thing telling you what this box searches, so it
+     follows the theme's placeholder colour instead of a fixed slate that was
+     2.6:1 in light mode. */
+  color: var(--jf-text-secondary);
+  opacity: 1;
+}
+
+.stat-card {
+  position: relative;
+  min-height: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 10px;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.dashboard-page .ant-statistic-title {
+  margin-bottom: 6px;
+  color: var(--ant-color-text-secondary);
+  font-size: 13px;
+}
+
+.dashboard-page .ant-statistic-content {
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.dashboard-page .ant-statistic-content-prefix {
+  margin-inline-end: 6px;
+}
+
+.dashboard-compact-stat-card {
+  min-height: 76px;
+}
+
+.dashboard-compact-stat-card .ant-card-body {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(71, 0, 102, 0.08);
+}
+
+/* ── Login (Admin Login v2 design) ─────────────────────────────────────────
+   A brand wash on the left, the form on white to the right; below 900px the
+   wash becomes a header and the form sits under it.
+
+   The design ships one palette. The dark values below are derived from it,
+   because this console has a real theme toggle that persists — leaving the
+   page light-only would have made it the one screen that ignores the setting.
+   The plum stays plum in both: it is the brand, not a surface. */
+.login-page {
+  --lg-ink: #1d1f20;
+  --lg-muted: #6b6a70;
+  --lg-label: #3d3b43;
+  --lg-line: #e5e0ea;
+  --lg-plum: var(--jf-primary);
+  --lg-plum-deep: #470066;
+  --lg-surface: #ffffff;
+  --lg-card: rgba(255, 255, 255, 0.62);
+  --lg-card-line: rgba(255, 255, 255, 0.9);
+  --lg-card-icon: #ffffff;
+  --lg-field: #ffffff;
+  --lg-hover: #faf7fc;
+  --lg-wash: radial-gradient(115% 85% at 22% 18%, #f7ebfe 0%, #efddfb 42%, #e6f0ff 100%);
+  --lg-err-bg: #fdf1f3;
+  --lg-err-line: #f2d2d8;
+  --lg-err-ink: #8f2f45;
+
+  display: grid;
+  grid-template-columns: 57fr 43fr;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--lg-surface);
+  color: var(--lg-ink);
+}
+
+[data-theme="dark"] .login-page {
+  --lg-ink: var(--jf-text);
+  --lg-muted: var(--jf-text-secondary);
+  --lg-label: var(--jf-text-secondary);
+  --lg-line: var(--jf-border);
+  --lg-surface: var(--jf-canvas);
+  --lg-card: rgba(255, 255, 255, 0.06);
+  --lg-card-line: rgba(255, 255, 255, 0.1);
+  --lg-card-icon: rgba(255, 255, 255, 0.1);
+  --lg-field: var(--jf-surface);
+  --lg-hover: var(--jf-surface-raised);
+  --lg-wash: radial-gradient(115% 85% at 22% 18%, #2a1338 0%, #221033 42%, #131a2e 100%);
+  --lg-err-bg: #2c161c;
+  --lg-err-line: #4d2630;
+  --lg-err-ink: #f0a8b8;
+}
+
+
+@keyframes lg-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+
+@keyframes lg-pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  70%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+
+/* ── Left: the brand wash ───────────────────────────────────────────────── */
+.login-brand {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 44px 52px 0;
+  justify-content: center;
+  background: var(--lg-wash);
+}
+
+.login-brand-logo {
+  height: 42px;
+  width: auto;
+  align-self: flex-start;
+  animation: lg-rise 0.6s ease-out both;
+}
+
+.login-brand-headline {
+  margin-top: 28px;
+  max-width: 13ch;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  animation: lg-rise 0.7s ease-out 0.08s both;
+}
+
+.login-brand-points {
+  position: relative;
+  z-index: 1;
+  margin-top: 30px;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-point {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--lg-card-line);
+  border-radius: 12px;
+  background: var(--lg-card);
+  animation: lg-rise 0.6s ease-out both;
+}
+
+.login-point:nth-child(1) { animation-delay: 0.26s; }
+.login-point:nth-child(2) { animation-delay: 0.34s; }
+
+.login-point-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--lg-card-icon);
+  color: var(--jf-primary-text);
+}
+
+[data-theme="dark"] .login-point-icon {
+  color: #cfa8e6;
+}
+
+.login-point-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-point-sub {
+  margin-top: 1px;
+  font-size: 12.5px;
+  color: var(--lg-muted);
+}
+
+.login-brand-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 0 20px;
+  font-size: 12.5px;
+  color: var(--lg-muted);
+}
+
+.login-live-dot {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+}
+
+.login-live-dot span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Only a reachable API pulses. A grey dot that pulsed while the check was
+   still running would say "live" before anything had answered. */
+.login-live-dot--up {
+  color: #2fa36b;
+}
+
+.login-live-dot--up span:last-child {
+  animation: lg-pulse 2.2s ease-out infinite;
+}
+
+.login-live-dot--down {
+  color: #d08a1f;
+}
+
+.login-live-dot--checking {
+  color: var(--lg-muted);
+}
+
+/* ── Right: the form ────────────────────────────────────────────────────── */
+.login-form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 32px 92px;
+  background: var(--lg-surface);
+}
+
+.login-form {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.login-form-sub {
+  margin-top: 7px;
+  font-size: 14.5px;
+  color: var(--lg-muted);
+}
+
+.login-fields {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lg-label);
+}
+
+.login-field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--lg-ink);
+  background: var(--lg-field);
+  border: 1px solid var(--lg-line);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.login-field input::placeholder {
+  color: var(--lg-muted);
+  opacity: 0.75;
+}
+
+.login-field input:focus {
+  border-color: var(--lg-plum);
+  box-shadow: 0 0 0 3px rgba(128, 59, 163, 0.14);
+}
+
+.login-password {
+  position: relative;
+}
+
+.login-password input {
+  padding-right: 46px;
+}
+
+.login-password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--lg-muted);
+}
+
+.login-password-toggle:hover {
+  background: var(--lg-hover);
+  color: var(--jf-primary-text);
+}
+
+.login-remember {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--lg-label);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.login-remember input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.login-checkbox {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--lg-line);
+  border-radius: 5px;
+  background: var(--lg-field);
+  color: transparent;
+}
+
+.login-remember input:checked + .login-checkbox {
+  background: var(--lg-plum);
+  border-color: var(--lg-plum);
+  color: #fff;
+}
+
+.login-remember input:focus-visible + .login-checkbox {
+  box-shadow: 0 0 0 3px rgba(128, 59, 163, 0.24);
+}
+
+.login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 16px;
+  padding: 11px 12px;
+  border: 1px solid var(--lg-err-line);
+  border-radius: 10px;
+  background: var(--lg-err-bg);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--lg-err-ink);
+}
+
+.login-error svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.login-submit {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 50px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--lg-plum);
+  color: #fff;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.login-submit:hover:not(:disabled) { background: #6d2f8f; }
+.login-submit:active:not(:disabled) { background: var(--lg-plum-deep); transform: translateY(1px); }
+
+.login-submit:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.login-submit:disabled::before { animation: none; }
+
+/* ── Mobile: the wash becomes a header ──────────────────────────────────── */
+@media (max-width: 900px) {
+  .login-page {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .login-brand {
+    height: auto;
+    padding: 24px;
+  }
+
+  .login-brand-logo { height: 32px; }
+
+  .login-brand-headline {
+    margin-top: 12px;
+    font-size: 27px;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+
+  .login-brand-points { display: none; }
+
+  .login-brand-footer {
+    margin-top: 12px;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .login-form-panel { padding: 26px 24px 32px; }
+
+  .login-form-title { font-size: 23px; }
+
+  .login-form-sub { font-size: 14px; }
+
+  .login-field input { height: 50px; font-size: 15.5px; }
+
+  .login-password input { padding-right: 48px; }
+
+  .login-submit { height: 54px; border-radius: 12px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-brand-logo,
+  .login-brand-headline,
+  .login-point,
+  .login-live-dot span:last-child {
+    animation: none;
+  }
+}
+
+.not-found-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--jf-canvas);
+}
+
+.not-found-panel {
+  width: min(100%, 440px);
+  padding: 40px;
+  border: 1px solid var(--jf-border);
+  border-radius: 8px;
+  background: var(--jf-surface);
+  box-shadow: var(--jf-shadow-raised);
+  text-align: center;
+}
+
+.not-found-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  height: 34px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: var(--jf-primary);
+  color: var(--jf-on-primary);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.not-found-panel h1 {
+  margin: 0;
+  color: var(--jf-text);
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.not-found-panel p {
+  margin: 12px 0 24px;
+  color: var(--jf-text-secondary);
+  line-height: 1.6;
+}
+
+.not-found-link {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border-radius: 6px;
+  background: var(--dashboard-brand);
+  color: var(--jf-on-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.not-found-link:hover {
+  background: var(--dashboard-brand-strong);
+  color: var(--jf-on-primary);
+  transform: translateY(-1px);
+}
+
+/* ─── Hero Application Details Modal ─────────────────────────────────────── */
+
+.hero-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.hero-doc-item {
+  border-bottom: 1px solid var(--jf-border-subtle);
+  padding-bottom: 20px;
+}
+
+.hero-doc-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.hero-doc-images {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  min-height: 32px;
+}
+
+.hero-modal-body {
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.hero-tab-loading {
+  text-align: center;
+  padding: 40px;
+}
+
+@media (max-width: 991px) {
+  .dashboard-shell .dashboard-header {
+    padding: 0 12px !important;
+    gap: 8px;
+  }
+
+  .dashboard-content {
+    padding: 18px;
+  }
+
+  .dashboard-user-name {
+    display: none;
+  }
+
+  .header-calendar-date,
+  .header-calendar-time::before {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .toolbar-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .toolbar-row .ant-btn {
+    width: 100%;
+  }
+
+  .toolbar-filters .ant-select,
+  .toolbar-filters .ant-input-affix-wrapper,
+  .toolbar-filters .ant-input {
+    width: 100% !important;
+  }
+
+  .login-image-panel {
+    display: none;
+  }
+
+  .login-form-panel {
+    flex: 1;
+    padding: 40px 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .dashboard-header-actions {
+    gap: 4px;
+  }
+
+  .dashboard-user-trigger {
+    margin: 0;
+    padding: 4px;
+  }
+
+  .dashboard-header .header-calendar-trigger {
+    padding-inline: 4px;
+  }
+
+  .dashboard-role-tag {
+    display: none;
+  }
+
+  .dashboard-content {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 419px) {
+  .dashboard-header .header-calendar-time {
+    display: none;
+  }
+}
+
+/* ── Capacity Planning Grid ───────────────────────────────────────────────── */
+
+.cap-root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cap-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cap-toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cap-week-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cap-week-label {
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 160px;
+  text-align: center;
+  color: var(--dashboard-calendar-text);
+}
+
+.cap-week-btn {
+  background: transparent;
+  border: 1px solid var(--dashboard-calendar-border);
+  border-radius: 6px;
+  color: var(--dashboard-calendar-text);
+  cursor: pointer;
+  font-size: 16px;
+  height: 30px;
+  line-height: 1;
+  padding: 0 10px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.cap-week-btn:hover {
+  background: var(--jf-primary-soft);
+  border-color: var(--jf-primary);
+  color: var(--jf-primary-text);
+}
+
+.cap-week-btn--today {
+  font-size: 12px;
+  padding: 0 10px;
+}
+
+.cap-hint {
+  font-size: 12px;
+  display: block;
+}
+
+.cap-empty {
+  color: var(--dashboard-calendar-text-muted);
+  font-size: 14px;
+  padding: 40px 0;
+  text-align: center;
+}
+
+/* Grid table */
+
+.cap-grid-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--dashboard-calendar-border);
+}
+
+.cap-grid {
+  border-collapse: collapse;
+  min-width: 640px;
+  width: 100%;
+}
+
+.cap-th {
+  background: var(--dashboard-surface-muted);
+  border-bottom: 1px solid var(--dashboard-calendar-border);
+  border-right: 1px solid var(--dashboard-calendar-border);
+  color: var(--dashboard-calendar-weekdays-color);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 10px 12px;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cap-th--group {
+  min-width: 160px;
+  text-align: left;
+}
+
+.cap-th--date {
+  min-width: 96px;
+}
+
+.cap-th--today {
+  background: var(--jf-primary-soft-strong);
+  color: var(--jf-primary-text);
+}
+
+.cap-th-day {
+  display: block;
+}
+
+.cap-th-date {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: inherit;
+  margin-top: 2px;
+}
+
+.cap-tr:hover .cap-td {
+  background: var(--dashboard-table-hover);
+}
+
+.cap-td {
+  border-bottom: 1px solid var(--dashboard-calendar-border);
+  border-right: 1px solid var(--dashboard-calendar-border);
+  padding: 6px 8px;
+  vertical-align: middle;
+}
+
+.cap-td--group {
+  background: var(--dashboard-surface-muted);
+  padding: 10px 14px;
+}
+
+.cap-group-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dashboard-calendar-text);
+}
+
+/* Cell */
+
+.cap-cell {
+  align-items: center;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  min-height: 42px;
+  padding: 4px 6px;
+  transition: background 0.12s;
+}
+
+.cap-cell:hover:not(.cap-cell--past) {
+  background: var(--jf-primary-soft);
+}
+
+.cap-cell--today {
+  background: var(--jf-primary-soft);
+}
+
+.cap-cell--past {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.cap-cell--saving {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.cap-cell-value {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cap-cell-icon {
+  color: var(--jf-primary-text);
+  font-size: 16px;
+}
+
+.cap-cell-icon--empty {
+  color: var(--dashboard-calendar-text-muted);
+  font-size: 14px;
+}
+
+.cap-cell-num {
+  color: var(--dashboard-calendar-text);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cap-cell-num--empty {
+  color: var(--dashboard-calendar-text-muted);
+  font-size: 14px;
+}
+
+/* Today's cell shows who turned up, with the plan kept beside it — "7 of 12"
+   reads as short-handed, where a bare 7 would read as the plan. */
+.cap-cell-planned {
+  color: var(--dashboard-calendar-text-muted);
+  font-size: 11px;
+  line-height: 1;
+  margin-left: 3px;
+}
+
+.cap-cell-input {
+  width: 64px;
+}
+
+/* ── Capacity Group Row ─────────────────────────────────────────────────────── */
+
+.cap-group-header {
+  align-items: flex-start;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.cap-group-services {
+  color: var(--dashboard-calendar-text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+  margin-top: 3px;
+  max-width: 280px;
+}
+
+.cap-group-no-services {
+  font-style: italic;
+  opacity: 0.6;
+}
+
+.cap-group-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.cap-empty-link {
+  background: none;
+  border: none;
+  color: var(--jf-primary-text);
+  cursor: pointer;
+  font-size: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+
+/* ── Live Map ───────────────────────────────────────────────────────────────
+   One toolbar, a row of status chips, then the hero list and the map side by
+   side with a draggable divider between them. The split takes the rest of the
+   viewport instead of a fixed 600 px, and stacks on a narrow screen. */
+
+.lm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lm-toolbar {
+  align-items: center;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-border);
+  border-radius: var(--jf-radius-lg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+.lm-toolbar-filters,
+.lm-toolbar-live {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lm-live-dot {
+  background: var(--jf-text-muted);
+  border-radius: 50%;
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+}
+
+.lm-live-dot--on {
+  background: var(--jf-success);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--jf-success) 25%, transparent);
+}
+
+.lm-sim {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 260px;
+}
+
+/* Status chips: count and filter in one. */
+.lm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lm-chip {
+  align-items: center;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-border);
+  border-radius: 999px;
+  color: var(--jf-text);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 13px;
+  gap: 8px;
+  padding: 5px 12px 5px 10px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.lm-chip:hover {
+  border-color: var(--lm-chip);
+}
+
+.lm-chip:focus-visible {
+  outline: 2px solid var(--jf-primary);
+  outline-offset: 2px;
+}
+
+.lm-chip--on {
+  background: color-mix(in srgb, var(--lm-chip) 16%, var(--jf-surface));
+  border-color: var(--lm-chip);
+}
+
+.lm-chip-dot {
+  background: var(--lm-chip);
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+}
+
+.lm-chip-count {
+  color: var(--jf-text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.lm-chip--on .lm-chip-count {
+  color: var(--jf-text);
+}
+
+/* The split: list | divider | map. */
+.lm-split {
+  border: 1px solid var(--jf-border);
+  border-radius: var(--jf-radius-lg);
+  display: grid;
+  grid-template-columns: var(--lm-list, 360px) 10px minmax(0, 1fr);
+  height: max(520px, calc(100vh - 260px));
+  overflow: hidden;
+}
+
+.lm-list {
+  background: var(--jf-surface);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.lm-list-head {
+  align-items: baseline;
+  border-bottom: 1px solid var(--jf-border);
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+
+.lm-list-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+}
+
+.lm-list-foot {
+  border-top: 1px solid var(--jf-border);
+  display: flex;
+  justify-content: center;
+  padding: 8px;
+}
+
+.lm-hero {
+  border: 1px solid transparent;
+  border-left: 3px solid var(--lm-state);
+  border-radius: var(--jf-radius-md);
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 6px;
+  padding: 10px 10px 10px 9px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.lm-hero:hover {
+  background: var(--jf-surface-muted);
+}
+
+.lm-hero:focus-visible {
+  outline: 2px solid var(--jf-primary);
+  outline-offset: 1px;
+}
+
+.lm-hero--on {
+  background: color-mix(in srgb, var(--jf-primary) 14%, var(--jf-surface));
+  border-color: var(--jf-primary);
+  border-left-color: var(--lm-state);
+}
+
+.lm-avatar {
+  align-items: center;
+  background: color-mix(in srgb, var(--lm-state) 22%, var(--jf-surface));
+  border: 2px solid var(--lm-state);
+  border-radius: 50%;
+  color: var(--jf-text);
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 700;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.lm-hero-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lm-hero-top {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.lm-hero-name {
+  color: var(--jf-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lm-pill {
+  background: color-mix(in srgb, var(--lm-state) 18%, transparent);
+  border-radius: 999px;
+  color: var(--lm-state);
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+}
+
+.lm-hero-sub,
+.lm-hero-meta {
+  color: var(--jf-text-secondary);
+  font-size: 11.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lm-hero-booking {
+  align-items: center;
+  color: var(--jf-text);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.lm-hero-route {
+  color: var(--jf-success);
+  font-size: 11.5px;
+}
+
+/* The divider: a thin bar that widens its grip on hover and while dragging. */
+.lm-divider {
+  align-items: center;
+  background: var(--jf-border);
+  cursor: col-resize;
+  display: flex;
+  justify-content: center;
+  touch-action: none;
+  transition: background 0.15s;
+}
+
+.lm-divider:hover,
+.lm-divider:focus-visible,
+.lm-resizing .lm-divider {
+  background: color-mix(in srgb, var(--jf-primary) 45%, var(--jf-border));
+  outline: none;
+}
+
+.lm-divider-grip {
+  background: var(--jf-text-muted);
+  border-radius: 2px;
+  height: 36px;
+  width: 3px;
+}
+
+/* No text selection while dragging the divider across the list. */
+.lm-resizing,
+.lm-resizing * {
+  cursor: col-resize !important;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.lm-map {
+  background: var(--jf-surface-muted);
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+}
+
+.lm-selected {
+  box-shadow: var(--jf-shadow-raised);
+  max-height: calc(100% - 32px);
+  max-width: calc(100% - 32px);
+  overflow-y: auto;
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 340px;
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .lm-split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 360px 460px;
+    height: auto;
+  }
+
+  .lm-divider {
+    display: none;
+  }
+}
+
+/* ── Capacity group editor (full page) ─────────────────────────────────────
+   Create / Edit Capacity Group, as a page rather than a modal: the service
+   list is as long as the catalogue. The header sticks so Save stays in reach;
+   the service list scrolls on its own; on a narrow screen the two columns
+   stack and the page scrolls as one. */
+
+.cge {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100%;
+}
+
+.cge-header {
+  align-items: center;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-border);
+  border-radius: var(--jf-radius-lg);
+  box-shadow: var(--jf-shadow-card);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.cge-header-title {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cge-title {
+  color: var(--jf-text);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.cge-subtitle {
+  color: var(--jf-text-secondary);
+  font-size: 12.5px;
+}
+
+.cge-header-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cge-summary {
+  font-size: 12.5px;
+  margin-right: 4px;
+}
+
+.cge-body {
+  align-items: start;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+}
+
+@media (max-width: 960px) {
+  .cge-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cge-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 84px;
+}
+
+@media (max-width: 960px) {
+  .cge-side {
+    position: static;
+  }
+}
+
+.cge-card {
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-border);
+  border-radius: var(--jf-radius-lg);
+  box-shadow: var(--jf-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.cge-card-title {
+  color: var(--jf-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cge-card-title-row {
+  align-items: baseline;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.cge-count {
+  font-size: 12.5px;
+}
+
+.cge-card-hint {
+  color: var(--jf-text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.cge-link {
+  color: var(--jf-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Shifts: whole-tile toggles, not checkboxes in a list. */
+.cge-shifts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cge-shift {
+  align-items: center;
+  background: var(--jf-surface);
+  border: 1.5px solid var(--jf-border);
+  border-radius: var(--jf-radius-md);
+  color: var(--jf-text);
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+  width: 100%;
+}
+
+.cge-shift:hover {
+  border-color: var(--jf-primary);
+}
+
+.cge-shift:focus-visible {
+  outline: 2px solid var(--jf-primary);
+  outline-offset: 2px;
+}
+
+.cge-shift--on {
+  background: var(--jf-primary-soft);
+  border-color: var(--jf-primary);
+}
+
+.cge-shift-check {
+  align-items: center;
+  border: 1.5px solid var(--jf-border);
+  border-radius: 6px;
+  color: var(--jf-on-primary);
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 12px;
+  height: 20px;
+  justify-content: center;
+  width: 20px;
+}
+
+.cge-shift--on .cge-shift-check {
+  background: var(--jf-primary);
+  border-color: var(--jf-primary);
+}
+
+.cge-shift-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cge-shift-name {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.cge-shift-time {
+  color: var(--jf-text-secondary);
+  font-size: 12px;
+}
+
+/* Services: the rest of the page, with a scroll of their own. */
+.cge-services {
+  gap: 0;
+  padding: 0;
+}
+
+.cge-services-head {
+  border-bottom: 1px solid var(--jf-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.cge-services-tools {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cge-search {
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+
+.cge-services-scroll {
+  max-height: max(360px, calc(100vh - 300px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cge-empty {
+  padding: 48px 0;
+}
+
+.cge-section + .cge-section {
+  border-top: 1px solid var(--jf-border);
+}
+
+.cge-section-head {
+  align-items: center;
+  background: var(--jf-surface-muted);
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.cge-section-name {
+  color: var(--jf-text);
+  font-weight: 600;
+}
+
+.cge-section-count {
+  color: var(--jf-text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cge-items {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  padding: 12px 16px 14px;
+}
+
+.cge-item {
+  align-items: center;
+  border: 1px solid var(--jf-border);
+  border-radius: var(--jf-radius-md);
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  padding: 9px 12px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.cge-item:hover {
+  border-color: var(--jf-primary);
+}
+
+.cge-item--on {
+  background: var(--jf-primary-soft);
+  border-color: var(--jf-primary);
+}
+
+.cge-item-name {
+  color: var(--jf-text);
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.cge-item-crew {
+  color: var(--jf-text-secondary);
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+/* ── Shift sub-rows ─────────────────────────────────────────────────────────── */
+
+.cap-tr--group-header .cap-td--group {
+  padding: 10px 14px 8px;
+  border-bottom: none;
+}
+
+.cap-tr--shift .cap-td--shift {
+  background: var(--dashboard-surface);
+  border-bottom: 1px solid var(--dashboard-calendar-border);
+  border-right: 1px solid var(--dashboard-calendar-border);
+  padding: 4px 14px 4px 24px;
+}
+
+.cap-tr--shift .cap-td--shift-cell {
+  border-bottom: 1px solid var(--dashboard-calendar-border);
+  border-right: 1px solid var(--dashboard-calendar-border);
+  padding: 4px 6px;
+}
+
+.cap-tr--shift:last-child .cap-td {
+  border-bottom: 1px solid var(--dashboard-calendar-border);
+}
+
+.cap-td--today {
+  background: var(--jf-primary-soft);
+}
+
+.cap-shift-label {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.cap-shift-icon {
+  color: var(--dashboard-calendar-text-muted);
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.cap-shift-name {
+  color: var(--dashboard-calendar-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.cap-shift-time-tag {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  padding: 0 5px !important;
+}
+
+.cap-shift-no-config {
+  color: var(--dashboard-calendar-text-muted);
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* Multi-select dropdown toolbar (Select All / Clear) */
+.multi-select-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 0;
+}
+
+.multi-select-btn {
+  padding: 0 4px !important;
+  height: auto !important;
+  font-size: 12px !important;
+}
+
+/* Global shift badge */
+.cap-shift-global-tag {
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  padding: 0 4px !important;
+  margin-left: 2px !important;
+  border-color: var(--jf-border) !important;
+  color: var(--jf-text-muted) !important;
+  background: transparent !important;
+}
+
+/* (Global-shift info banner removed — each group now explicitly selects its shifts) */
+/* ─── Hero skills picker ──────────────────────────────────────────────────── */
+
+.hero-skills-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-skills-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-skills-search {
+  flex: 1;
+  min-width: 200px;
+}
+
+.hero-skills-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.hero-skills-group-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-skills-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 4px;
+}
+
+/* A whole row is the click target, not just the 16px box — picking 40 skills
+   one tiny checkbox at a time was the slowest part of the old screen. */
+.hero-skills-service {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.hero-skills-service:hover {
+  background: var(--jf-surface-muted);
+}
+
+.hero-skills-service--on {
+  background: var(--jf-primary-soft);
+}
+
+.hero-skills-service-name {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* Stays reachable without scrolling back up from the bottom of a long list. */
+.hero-skills-footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-top: 12px;
+  margin-top: 4px;
+  background: var(--jf-surface);
+  border-top: 1px solid var(--jf-border-subtle);
+}
+
+
+/* Pinned table columns are painted by AntD from the solid Table tokens in
+   components/providers/app-providers.tsx; see the note at the top of
+   styles/tables.css. */
+
+/* The wallet rail scrolls inside the customer drawer, so it needs the same
+   styled scrollbar the drawer body and tables ask for. It deliberately does
+   NOT set `scrollbar-width`: in Chromium the standard property wins over the
+   ::-webkit-scrollbar rules and renders a thin overlay bar that only appears
+   mid-scroll, which is what made this list read as cropped rather than
+   scrollable. */
+.wallet-rail-scroll {
+  overflow-y: auto;
+}
+
+/* ── Slot chips (New Booking) ────────────────────────────────────────────
+   The customer app's grid, in the dashboard: one chip per bookable time,
+   the chosen one filled, one nobody can work shown but not pressable. */
+.jf-slot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--jf-border);
+  border-radius: 10px;
+  background: var(--jf-surface);
+  color: var(--jf-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.jf-slot-chip:hover:not(:disabled) {
+  border-color: var(--jf-primary);
+}
+
+.jf-slot-chip:focus-visible {
+  outline: 2px solid var(--jf-primary);
+  outline-offset: 2px;
+}
+
+.jf-slot-chip.is-picked {
+  border-color: var(--jf-primary);
+  background: var(--jf-primary-soft);
+  font-weight: 600;
+}
+
+/* Still readable — the office needs to see that a time exists and is taken,
+   which is different from it not being offered at all. */
+.jf-slot-chip.is-blocked {
+  cursor: not-allowed;
+  opacity: 0.55;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.jf-slot-chip-time {
+  white-space: nowrap;
+}
+
+/* A modal that needs the whole screen, not the content area.
+ *
+ * Create/edit modals normally open inset beside the sidebar, which suits a
+ * column of fields. A form carrying a map is a different thing: the map is
+ * what the form is for, and giving it the space left over after a sidebar
+ * and a header left it a letterbox. Opt in with className="jf-fullscreen-modal".
+ */
+.ant-modal-root .ant-modal-wrap:has(.jf-fullscreen-modal) {
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.ant-modal-root .ant-modal.jf-fullscreen-modal .ant-modal-body {
+  padding-bottom: 24px;
+}
+
+/* The map grows into whatever height the screen has left instead of sitting
+   at its fixed 320px, so a full-screen form is worth having. */
+.ant-modal-root .ant-modal.jf-fullscreen-modal .jf-hub-map {
+  height: clamp(320px, 52vh, 720px) !important;
+}
+
+/* A full-screen form may use the screen. The 1180px cap that keeps ordinary
+   modals readable left this one as a column with the map squeezed into it
+   and half the width empty. */
+.ant-modal-root .ant-modal.jf-fullscreen-modal .ant-modal-body > * {
+  max-width: 1640px;
+}
+
+/* The hub editor: fields on one side, the map on the other.
+ *
+ * Stacked, the map sat below the fold for the whole time the fields were
+ * being filled in — which is exactly when it is worth looking at, since the
+ * radii and the areas are only meaningful as shapes on a map. The map pane
+ * sticks, so it stays in view while the left side is scrolled. */
+.jf-fullscreen-modal .jf-hub-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 44%);
+  gap: 24px;
+  align-items: start;
+}
+
+.jf-fullscreen-modal .jf-hub-editor > .ant-form-vertical {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px 18px;
+  align-items: start;
+}
+
+.jf-fullscreen-modal .jf-hub-editor > .ant-form-vertical > .ant-form-item {
+  min-width: 0;
+  margin-bottom: 8px;
+}
+
+.jf-fullscreen-modal .jf-hub-editor-map {
+  position: sticky;
+  top: 0;
+}
+
+.jf-fullscreen-modal .jf-hub-editor-map .jf-hub-map {
+  height: clamp(360px, 68vh, 900px) !important;
+}
+
+/* Narrow screens have no second column to give it; back to stacked. */
+@media (max-width: 1100px) {
+  .jf-fullscreen-modal .jf-hub-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .jf-fullscreen-modal .jf-hub-editor-map {
+    position: static;
+  }
+
+  .jf-fullscreen-modal .jf-hub-editor-map .jf-hub-map {
+    height: 340px !important;
+  }
+}
+
+/* The fields scroll, the map does not.
+ *
+ * With the whole body scrolling, reaching the last field carried the map off
+ * the top of the screen — the one thing that had to stay in view while the
+ * radii were being set. So the body stops scrolling and the left column does
+ * its own, which leaves the map fixed beside it however long the form gets. */
+.jf-fullscreen-modal .ant-modal-body {
+  overflow: hidden;
+}
+
+.jf-fullscreen-modal .jf-hub-editor {
+  height: 100%;
+  min-height: 0;
+}
+
+.jf-fullscreen-modal .jf-hub-editor > .ant-form-vertical {
+  align-content: start;
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  /* Clear of the scrollbar, so a focus ring is never half under it. */
+  padding-right: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--jf-scroll-thumb) var(--jf-scroll-track);
+}
+
+@media (max-width: 1100px) {
+  /* One column again: the page scrolls as a whole, as it did before. */
+  .jf-fullscreen-modal .ant-modal-body {
+    overflow-y: auto;
+  }
+
+  .jf-fullscreen-modal .jf-hub-editor,
+  .jf-fullscreen-modal .jf-hub-editor > .ant-form-vertical {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+}
+
+/* Shift cards in the group editor: one is open at a time, like a radio. */
+.cge-shift-count {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  color: var(--jf-text-secondary);
+}
+
+.cge-shift-count--empty {
+  color: var(--jf-warning);
+}
+
+.cge-services-time {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--jf-text-secondary);
+}
+
+.cge-services-empty {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  padding: 24px;
+  text-align: center;
+}

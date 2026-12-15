@@ -1,0 +1,348 @@
+.booking-count {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 6px;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--jf-text-secondary);
+  background: var(--jf-surface-muted);
+  border-radius: 6px;
+}
+
+[aria-selected="true"] .booking-count {
+  color: var(--jf-primary-text);
+  background: var(--jf-primary-soft-strong);
+}
+
+.booking-actions, .booking-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.booking-actions {
+  justify-content: flex-end;
+}
+
+[data-theme="light"] :is(.booking-workspace, .booking-detail) {
+  --jf-border: #dce1e9;
+  --neo-ink: var(--jf-border);
+  --neo-border: 1px;
+  --neo-border-strong: 1px;
+  --neo-shadow: none;
+  --neo-shadow-sm: none;
+  --neo-shadow-lg: none;
+}
+
+/* The legacy light theme also uses its border ink for table labels. */
+[data-theme="light"] :is(.booking-workspace, .booking-detail) .ant-table-thead > tr > th {
+  color: var(--jf-text-secondary) !important;
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+[data-theme="light"] .booking-workspace :is(.ant-tabs-tab, .ant-btn, .ant-tag) {
+  font-weight: 500;
+}
+
+[data-theme="light"] .booking-filters .ant-input-affix-wrapper input.ant-input {
+  border: 0 !important;
+  box-shadow: none;
+}
+
+.booking-workspace .booking-filters :is(.ant-input-affix-wrapper,.ant-select,.ant-picker):focus-within {
+  border-color: var(--jf-primary-text) !important;
+  box-shadow: 0 0 0 2px var(--jf-primary-soft);
+}
+
+@media (max-width: 767px) {
+  .booking-workspace, .booking-workspace .ant-tabs-content-holder {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .booking-actions {
+    gap: 8px;
+    margin-bottom: 8px;
+    justify-content: space-between;
+  }
+
+  .booking-workspace :is(.booking-actions, .booking-filters, .booking-record) .ant-btn {
+    min-height: 40px;
+    padding-inline: 12px;
+    font-weight: 500;
+    transform: none;
+  }
+
+  .booking-tabs {
+    display: flex;
+    flex: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-bottom: 1px solid var(--jf-border);
+    margin-bottom: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--jf-border) transparent;
+  }
+
+  .booking-tabs button {
+    min-height: 44px;
+    white-space: nowrap;
+    flex: none;
+    cursor: pointer;
+    color: var(--jf-text-secondary);
+    padding: 0 12px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+  }
+
+  .booking-tabs button[aria-selected="true"] {
+    color: var(--jf-primary-text);
+    border-color: currentColor;
+    font-weight: 600;
+  }
+
+  .booking-tabs button:focus-visible {
+    outline: 2px solid var(--jf-primary-text);
+    outline-offset: -2px;
+  }
+
+  .booking-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .booking-filters > * {
+    width: 100% !important;
+    min-width: 0;
+    min-height: 40px;
+    transition-property: border-color, box-shadow, background-color;
+  }
+
+  .booking-filters > :is(.ant-input-affix-wrapper,.ant-picker,.booking-sort,.booking-full),
+  .booking-filters > button:not([aria-expanded]) {
+    grid-column: 1 / -1;
+  }
+
+  .booking-filters .ant-picker {
+    padding-inline: 8px;
+  }
+
+  .booking-filters .ant-picker-input input {
+    font-size: 13px;
+  }
+
+  .booking-results {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    color: var(--jf-text-secondary);
+    font-size: 13px;
+  }
+
+  .booking-results .ant-pagination {
+    justify-self: center;
+  }
+
+  .booking-record {
+    background: var(--jf-surface);
+    border: 1px solid var(--jf-border);
+    border-radius: 12px;
+    padding: 16px;
+    color: var(--jf-text);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .booking-record :is(header,footer) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .booking-record header strong, .booking-record summary {
+    color: var(--jf-primary-text);
+    font-weight: 600;
+  }
+
+  .booking-record h3, .booking-record footer strong {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .booking-record h3 {
+    line-height: 1.4;
+    margin: 12px 0 4px;
+  }
+
+  .booking-record p, .booking-record dt {
+    color: var(--jf-text-secondary);
+    margin: 0;
+  }
+
+  .booking-record dl {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .booking-record dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .booking-record dd > div, .booking-record dd .ant-space {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 4px 8px !important;
+  }
+
+  .booking-record .ant-tag {
+    margin: 0;
+    white-space: normal;
+    font-weight: 500;
+  }
+
+  .booking-record summary {
+    padding-block: 8px;
+    list-style: revert;
+  }
+
+  .booking-record footer {
+    border-top: 1px solid var(--jf-border);
+    padding-top: 12px;
+    margin-top: 4px;
+  }
+
+  .booking-filters button[aria-expanded] {
+    padding-inline: 4px !important;
+    gap: 4px;
+  }
+
+  :is(.booking-detail, .nb-drawer, .booking-settlement).ant-drawer {
+    top: 60px !important;
+    height: calc(100dvh - 60px) !important;
+  }
+
+  :is(.booking-detail, .nb-drawer, .booking-settlement) .ant-drawer-header {
+    flex: 0 0 auto;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  :is(.booking-settlement, .nb-drawer) .ant-drawer-header-title {
+    flex-basis: 100%;
+  }
+
+  .booking-settlement .ant-drawer-body > .ant-form-vertical {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-settlement .ant-form :is(.ant-btn, .ant-form-item-label > label) {
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+  }
+
+  .booking-settlement .ant-form .ant-space {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    max-width: 100%;
+  }
+
+  .booking-settlement .ant-form .ant-space-item {
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+
+  .booking-settlement .ant-form :is(.ant-picker, .ant-input, .ant-select, .ant-input-number) {
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  .nb-drawer .nb-footer {
+    flex-wrap: wrap;
+  }
+
+  .booking-sales .ant-modal .ant-modal-container {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    height: 100%;
+  }
+
+  .booking-sales.ant-modal-root .ant-modal:not(.ant-modal-confirm):not(.attendance-capture-modal)
+    :is(.ant-modal-body, .ant-modal-header, .ant-modal-footer) {
+    padding: 12px;
+  }
+
+  .booking-sales .ant-modal-footer .ant-space {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .booking-detail .ant-drawer-extra {
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .booking-detail .ant-descriptions-item-label {
+    width: 36%;
+  }
+
+  .booking-detail .ant-descriptions :is(.ant-descriptions-item-content,.ant-descriptions-item-label) {
+    padding: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .booking-detail .ant-descriptions .ant-select {
+    min-width: 0 !important;
+    width: 100%;
+  }
+
+  .booking-detail .ant-descriptions-view table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .booking-detail :is(.ant-card-head-wrapper, .ant-card-head-title .ant-space) {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .booking-detail .ant-card-head-wrapper {
+    padding-block: 12px;
+  }
+
+  .booking-detail :is(.ant-card-head-title, .ant-card-extra) {
+    flex: 1 1 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .booking-detail .ant-card-extra .ant-btn {
+    white-space: normal;
+    height: auto;
+    padding: 8px;
+    color: var(--jf-primary-text);
+  }
+
+  .booking-detail .ant-drawer-body {
+    padding: 12px;
+  }
+}
